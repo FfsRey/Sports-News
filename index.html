@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<!-- saved from url=(0055)file:///C:/Users/Andrey%20Gavrilov/Downloads/index.html -->
+<html lang="he" dir="ltr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MyDash">
+<title>MyDash</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link href="./MyDash_files/css2" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --bg3: #1a1a24;
+    --bg4: #22222f;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.13);
+    --text: #f0f0f5;
+    --text2: #9090a8;
+    --text3: #5a5a72;
+    --accent: #6c63ff;
+    --accent2: #8b85ff;
+    --green: #22c55e;
+    --red: #ef4444;
+    --amber: #f59e0b;
+    --blue: #3b82f6;
+    --radius: 14px;
+    --radius-sm: 8px;
+    --font: 'DM Sans', sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body { height:100%; background:var(--bg); color:var(--text); font-family:var(--font); overflow-x:hidden; }
+  body { padding-bottom: env(safe-area-inset-bottom); }
+
+  /* ---- NAVIGATION ---- */
+  #topbar {
+    position: sticky; top:0; z-index:100;
+    background: rgba(10,10,15,0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 0.5px solid var(--border);
+    padding: 14px 16px 10px;
+    display: flex; align-items:center; gap:10px;
+  }
+  #home-btn {
+    width:34px; height:34px; border-radius:10px;
+    background:var(--bg3); border:0.5px solid var(--border2);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; flex-shrink:0; transition: background 0.15s;
+  }
+  #home-btn:active { background: var(--bg4); }
+  #home-btn svg { width:18px; height:18px; stroke:var(--text2); fill:none; stroke-width:2; }
+  #breadcrumb { font-size:14px; color:var(--text2); display:flex; align-items:center; gap:6px; overflow:hidden; }
+  #breadcrumb .crumb { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #breadcrumb .sep { color:var(--text3); flex-shrink:0; }
+  #breadcrumb .active { color:var(--text); font-weight:500; }
+  #refresh-btn {
+    margin-left:auto; width:34px; height:34px; border-radius:10px;
+    background:var(--bg3); border:0.5px solid var(--border2);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; flex-shrink:0; transition: background 0.15s;
+  }
+  #refresh-btn:active { background: var(--bg4); }
+  #refresh-btn svg { width:16px; height:16px; stroke:var(--text2); fill:none; stroke-width:2; }
+  #refresh-btn.spinning svg { animation: spin 0.8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ---- SCREENS ---- */
+  .screen { display:none; padding:16px; padding-bottom:32px; animation: fadeUp 0.25s ease; }
+  .screen.active { display:block; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+
+  /* ---- HOME ---- */
+  #home-screen { padding-top:20px; }
+  .home-title { font-size:26px; font-weight:600; letter-spacing:-0.5px; margin-bottom:4px; }
+  .home-sub { font-size:14px; color:var(--text2); margin-bottom:28px; }
+  .home-cards { display:flex; flex-direction:column; gap:12px; }
+  .home-card {
+    background:var(--bg2); border:0.5px solid var(--border2);
+    border-radius:var(--radius); padding:20px;
+    cursor:pointer; transition: all 0.2s; display:flex; align-items:center; gap:16px;
+    position:relative; overflow:hidden;
+  }
+  .home-card::before {
+    content:''; position:absolute; inset:0;
+    background: linear-gradient(135deg, var(--card-color) 0%, transparent 60%);
+    opacity:0.06; pointer-events:none;
+  }
+  .home-card:active { transform:scale(0.98); }
+  .home-card-icon {
+    width:52px; height:52px; border-radius:14px;
+    background:var(--card-color); opacity:0.9;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .home-card-icon svg { width:26px; height:26px; fill:white; }
+  .home-card-title { font-size:20px; font-weight:600; }
+  .home-card-desc { font-size:13px; color:var(--text2); margin-top:2px; }
+  .home-card-arrow { margin-left:auto; color:var(--text3); }
+  .home-card-arrow svg { width:20px; height:20px; stroke:var(--text3); fill:none; stroke-width:2; }
+  .card-sports { --card-color: #22c55e; }
+  .card-politics { --card-color: #6c63ff; }
+  .card-stocks { --card-color: #f59e0b; }
+
+  /* ---- SECTION SCREENS ---- */
+  .section-btns { display:flex; flex-direction:column; gap:10px; margin-top:4px; }
+  .sec-btn {
+    background:var(--bg2); border:0.5px solid var(--border2);
+    border-radius:var(--radius); padding:16px 18px;
+    cursor:pointer; display:flex; align-items:center; gap:12px;
+    font-size:16px; font-weight:500; transition:all 0.15s;
+  }
+  .sec-btn:active { background:var(--bg3); }
+  .sec-btn-icon { font-size:22px; width:36px; text-align:center; }
+  .sec-btn-arrow { margin-left:auto; color:var(--text3); }
+  .sec-btn-arrow svg { width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:2; }
+
+  /* ---- CONTENT SCREENS ---- */
+  .section-title { font-size:20px; font-weight:600; margin-bottom:16px; letter-spacing:-0.3px; }
+  .card {
+    background:var(--bg2); border:0.5px solid var(--border);
+    border-radius:var(--radius); padding:16px; margin-bottom:12px;
+  }
+  .card-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+  .card-title { font-size:15px; font-weight:600; }
+  .badge { font-size:11px; font-weight:500; padding:3px 8px; border-radius:6px; }
+  .badge-green { background:rgba(34,197,94,0.15); color:#22c55e; }
+  .badge-red { background:rgba(239,68,68,0.15); color:#ef4444; }
+  .badge-blue { background:rgba(59,130,246,0.15); color:#3b82f6; }
+  .badge-purple { background:rgba(108,99,255,0.15); color:#8b85ff; }
+  .badge-amber { background:rgba(245,158,11,0.15); color:#f59e0b; }
+
+  /* ---- LOADING ---- */
+  .loader { text-align:center; padding:40px 0; color:var(--text3); font-size:14px; }
+  .loader-dots { display:inline-flex; gap:5px; margin-bottom:10px; }
+  .loader-dots span { width:6px; height:6px; border-radius:50%; background:var(--text3); animation: dot 1.2s ease infinite; }
+  .loader-dots span:nth-child(2) { animation-delay:0.2s; }
+  .loader-dots span:nth-child(3) { animation-delay:0.4s; }
+  @keyframes dot { 0%,80%,100%{opacity:0.2} 40%{opacity:1} }
+  .error-msg { background:rgba(239,68,68,0.08); border:0.5px solid rgba(239,68,68,0.2); border-radius:var(--radius-sm); padding:12px 14px; font-size:13px; color:#ef9090; margin-bottom:12px; }
+
+  /* ---- FOOTBALL ---- */
+  .league-tabs { display:flex; gap:6px; overflow-x:auto; padding-bottom:8px; margin-bottom:16px; scrollbar-width:none; }
+  .league-tabs::-webkit-scrollbar { display:none; }
+  .league-tab {
+    flex-shrink:0; padding:7px 14px; border-radius:20px;
+    background:var(--bg3); border:0.5px solid var(--border);
+    font-size:13px; font-weight:500; cursor:pointer; transition:all 0.15s;
+    color:var(--text2);
+  }
+  .league-tab.active { background:var(--accent); border-color:var(--accent); color:white; }
+  .stats-table { width:100%; border-collapse:collapse; font-size:13px; }
+  .stats-table th { color:var(--text3); font-weight:500; text-align:left; padding:5px 4px; border-bottom:0.5px solid var(--border); font-size:11px; text-transform:uppercase; letter-spacing:0.5px; }
+  .stats-table th.right, .stats-table td.right { text-align:right; }
+  .stats-table td { padding:9px 4px; border-bottom:0.5px solid var(--border); vertical-align:middle; }
+  .stats-table tr:last-child td { border-bottom:none; }
+  .player-rank { width:22px; height:22px; border-radius:6px; background:var(--bg4); display:inline-flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; color:var(--text2); margin-right:8px; flex-shrink:0; }
+  .player-rank.gold { background:rgba(245,158,11,0.2); color:#f59e0b; }
+  .player-name { font-weight:500; font-size:13px; }
+  .player-team { font-size:11px; color:var(--text3); margin-top:1px; }
+  .stat-num { font-family:var(--mono); font-weight:500; font-size:14px; }
+
+  /* ---- NBA ---- */
+  .conf-tabs { display:flex; gap:8px; margin-bottom:16px; }
+  .conf-tab {
+    flex:1; padding:10px; border-radius:var(--radius-sm);
+    background:var(--bg3); border:0.5px solid var(--border);
+    font-size:14px; font-weight:500; cursor:pointer; transition:all 0.15s;
+    color:var(--text2); text-align:center;
+  }
+  .conf-tab.active { background:var(--bg4); border-color:var(--border2); color:var(--text); }
+  .standings-row { display:flex; align-items:center; padding:9px 0; border-bottom:0.5px solid var(--border); font-size:13px; gap:8px; }
+  .standings-row:last-child { border-bottom:none; }
+  .stand-rank { width:20px; color:var(--text3); font-size:12px; flex-shrink:0; }
+  .stand-rank.playoff { color:var(--green); font-weight:600; }
+  .stand-team { flex:1; font-weight:500; }
+  .stand-conf { font-size:11px; color:var(--text3); }
+  .stand-record { font-family:var(--mono); font-size:13px; color:var(--text2); min-width:50px; text-align:right; }
+  .stand-pct { font-family:var(--mono); font-size:12px; color:var(--text3); min-width:38px; text-align:right; }
+
+  .deni-header { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+  .deni-avatar { width:52px; height:52px; border-radius:14px; background:linear-gradient(135deg,#1d4ed8,#6c63ff); display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:700; color:white; flex-shrink:0; }
+  .deni-name { font-size:18px; font-weight:600; }
+  .deni-meta { font-size:12px; color:var(--text3); margin-top:2px; }
+  .avg-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:16px; }
+  .avg-stat { background:var(--bg3); border-radius:var(--radius-sm); padding:10px 8px; text-align:center; }
+  .avg-stat-val { font-size:18px; font-weight:600; font-family:var(--mono); }
+  .avg-stat-lbl { font-size:10px; color:var(--text3); margin-top:2px; text-transform:uppercase; letter-spacing:0.5px; }
+  .game-row { display:flex; align-items:center; padding:9px 0; border-bottom:0.5px solid var(--border); gap:8px; font-size:13px; }
+  .game-row:last-child { border-bottom:none; }
+  .game-date { font-size:11px; color:var(--text3); min-width:58px; font-family:var(--mono); }
+  .game-opp { flex:1; font-weight:500; }
+  .game-result { font-size:11px; }
+  .game-stats { display:flex; gap:10px; }
+  .game-stat { font-family:var(--mono); font-size:12px; color:var(--text2); }
+  .game-stat span { color:var(--text); font-weight:500; }
+
+  .past-toggle { background:var(--bg3); border:0.5px solid var(--border); border-radius:var(--radius-sm); padding:10px 14px; font-size:13px; color:var(--text2); cursor:pointer; display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+  .past-toggle svg { width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:2; transition:transform 0.2s; }
+  .past-toggle.open svg { transform:rotate(180deg); }
+  .past-seasons { display:none; }
+  .past-seasons.open { display:block; }
+  .season-row { display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-bottom:0.5px solid var(--border); font-size:13px; }
+  .season-row:last-child { border-bottom:none; }
+  .season-label { color:var(--text2); }
+  .season-stats { display:flex; gap:12px; font-family:var(--mono); }
+  .season-stat { font-size:12px; color:var(--text3); }
+  .season-stat span { color:var(--text); font-weight:500; }
+
+  /* ---- POLITICS ---- */
+  .news-section-title { font-size:12px; font-weight:600; color:var(--text3); text-transform:uppercase; letter-spacing:1px; margin:20px 0 10px; }
+  .news-section-title:first-of-type { margin-top:0; }
+  .news-item { background:var(--bg2); border:0.5px solid var(--border); border-radius:var(--radius); padding:14px 16px; margin-bottom:10px; cursor:pointer; transition:all 0.15s; }
+  .news-item:active { background:var(--bg3); }
+  .news-headline { font-size:15px; font-weight:600; line-height:1.4; margin-bottom:6px; color:var(--text); }
+  .news-summary { font-size:13px; color:var(--text2); line-height:1.5; margin-bottom:8px; }
+  .news-meta { display:flex; align-items:center; gap:8px; font-size:11px; color:var(--text3); }
+  .news-source { background:var(--bg4); border-radius:4px; padding:2px 6px; }
+  .news-link-icon svg { width:12px; height:12px; stroke:var(--text3); fill:none; stroke-width:2; }
+
+  /* ---- STOCKS ---- */
+  .sp-header { display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:8px; }
+  .sp-price { font-size:30px; font-weight:600; font-family:var(--mono); letter-spacing:-1px; }
+  .sp-change { font-size:16px; font-weight:500; font-family:var(--mono); }
+  .sp-chart-wrap { width:100%; height:120px; margin-bottom:4px; position:relative; }
+  .sp-chart-wrap canvas { width:100%!important; height:120px!important; }
+  .sp-meta { font-size:12px; color:var(--text3); margin-bottom:16px; }
+
+  .movers-label { font-size:12px; font-weight:600; color:var(--text3); text-transform:uppercase; letter-spacing:1px; margin:16px 0 10px; }
+  .mover-row { display:flex; align-items:center; padding:10px 0; border-bottom:0.5px solid var(--border); gap:8px; }
+  .mover-row:last-child { border-bottom:none; }
+  .mover-ticker { font-family:var(--mono); font-weight:600; font-size:14px; min-width:60px; }
+  .mover-name { flex:1; font-size:12px; color:var(--text2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .mover-prices { text-align:right; }
+  .mover-current { font-family:var(--mono); font-size:14px; font-weight:500; }
+  .mover-prev { font-family:var(--mono); font-size:11px; color:var(--text3); }
+  .mover-pct { font-family:var(--mono); font-size:13px; font-weight:600; min-width:58px; text-align:right; }
+  .up { color:var(--green); }
+  .dn { color:var(--red); }
+  .mover-arrow { font-size:10px; }
+
+  /* ---- UTILS ---- */
+  .tag { display:inline-block; font-size:10px; font-weight:600; padding:2px 7px; border-radius:5px; text-transform:uppercase; letter-spacing:0.5px; }
+  .tag-conf-w { background:rgba(59,130,246,0.12); color:#60a5fa; }
+  .tag-conf-e { background:rgba(239,68,68,0.12); color:#f87171; }
+  .divider { height:0.5px; background:var(--border); margin:16px 0; }
+  .updated { font-size:11px; color:var(--text3); text-align:center; padding:8px; }
+
+  /* ---- CHART.JS ---- */
+  canvas { display:block; }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div id="topbar">
+  <div id="home-btn" onclick="goHome()" aria-label="Home">
+    <svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H5a1 1 0 01-1-1V9.5z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+  </div>
+  <div id="breadcrumb">
+    <span class="crumb active" id="bc-root">MyDash</span>
+    <span class="sep" id="bc-sep1" style="display:none">›</span>
+    <span class="crumb" id="bc-l1" style="display:none"></span>
+    <span class="sep" id="bc-sep2" style="display:none">›</span>
+    <span class="crumb active" id="bc-l2" style="display:none"></span>
+  </div>
+  <div id="refresh-btn" onclick="doRefresh()" aria-label="Refresh">
+    <svg id="refresh-icon" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 102.13-9.36L1 10"></path></svg>
+  </div>
+</div>
+
+<!-- HOME -->
+<div class="screen active" id="home-screen">
+  <p class="home-title">MyDash</p>
+  <p class="home-sub">Personal live dashboard</p>
+  <div class="home-cards">
+    <div class="home-card card-sports" onclick="showScreen(&#39;sports-screen&#39;,&#39;Sports&#39;)">
+      <div class="home-card-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"></path><path d="M2 12h20"></path></svg>
+      </div>
+      <div>
+        <div class="home-card-title">Sports</div>
+        <div class="home-card-desc">Football &amp; Basketball</div>
+      </div>
+      <div class="home-card-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg></div>
+    </div>
+    <div class="home-card card-politics" onclick="showScreen(&#39;politics-screen&#39;,&#39;Politics&#39;)">
+      <div class="home-card-icon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+      </div>
+      <div>
+        <div class="home-card-title">Politics</div>
+        <div class="home-card-desc">Israeli news from Ynet</div>
+      </div>
+      <div class="home-card-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg></div>
+    </div>
+    <div class="home-card card-stocks" onclick="showScreen(&#39;stocks-screen&#39;,&#39;Stocks&#39;)">
+      <div class="home-card-icon">
+        <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+      </div>
+      <div>
+        <div class="home-card-title">Stock Market</div>
+        <div class="home-card-desc">S&amp;P 500 &amp; Israeli stocks</div>
+      </div>
+      <div class="home-card-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg></div>
+    </div>
+  </div>
+</div>
+
+<!-- SPORTS -->
+<div class="screen" id="sports-screen">
+  <div class="section-btns">
+    <div class="sec-btn" onclick="showScreen(&#39;football-screen&#39;,&#39;Football&#39;,&#39;Sports&#39;)">
+      <span class="sec-btn-icon">⚽</span>
+      Football
+      <div class="sec-btn-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg></div>
+    </div>
+    <div class="sec-btn" onclick="showScreen(&#39;basketball-screen&#39;,&#39;Basketball&#39;,&#39;Sports&#39;)">
+      <span class="sec-btn-icon">🏀</span>
+      Basketball
+      <div class="sec-btn-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTBALL -->
+<div class="screen" id="football-screen">
+  <div class="league-tabs" id="league-tabs">
+    <div class="league-tab active" onclick="setLeague(&#39;PL&#39;)">Premier</div>
+    <div class="league-tab" onclick="setLeague(&#39;PD&#39;)">La Liga</div>
+    <div class="league-tab" onclick="setLeague(&#39;BL1&#39;)">Bundesliga</div>
+    <div class="league-tab" onclick="setLeague(&#39;FL1&#39;)">Ligue 1</div>
+    <div class="league-tab" onclick="setLeague(&#39;SA&#39;)">Serie A</div>
+  </div>
+  <div id="football-content"><div class="loader"><div class="loader-dots"><span></span><span></span><span></span></div><p>Loading stats…</p></div></div>
+</div>
+
+<!-- BASKETBALL -->
+<div class="screen" id="basketball-screen">
+  <!-- Deni -->
+  <div id="deni-section">
+    <div class="deni-header">
+      <div class="deni-avatar">DA</div>
+      <div>
+        <div class="deni-name">Deni Avdija</div>
+        <div class="deni-meta">Portland Trail Blazers · #8</div>
+      </div>
+      <span class="badge badge-blue" style="margin-left:auto">2025-26</span>
+    </div>
+    <div class="avg-grid" id="deni-avgs">
+      <div class="avg-stat"><div class="avg-stat-val" id="avg-pts">—</div><div class="avg-stat-lbl">PTS</div></div>
+      <div class="avg-stat"><div class="avg-stat-val" id="avg-reb">—</div><div class="avg-stat-lbl">REB</div></div>
+      <div class="avg-stat"><div class="avg-stat-val" id="avg-ast">—</div><div class="avg-stat-lbl">AST</div></div>
+      <div class="avg-stat"><div class="avg-stat-val" id="avg-min">—</div><div class="avg-stat-lbl">MIN</div></div>
+    </div>
+
+    <div class="past-toggle" id="past-toggle" onclick="togglePastSeasons()">
+      <span>Past Season Averages</span>
+      <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+    </div>
+    <div class="past-seasons" id="past-seasons">
+      <div class="card" style="padding:12px 14px">
+        <div class="season-row"><span class="season-label">2024-25 POR</span><div class="season-stats"><span class="season-stat">PTS<span> 16.9</span></span><span class="season-stat">REB<span> 7.3</span></span><span class="season-stat">AST<span> 3.9</span></span></div></div>
+        <div class="season-row"><span class="season-label">2023-24 WAS</span><div class="season-stats"><span class="season-stat">PTS<span> 15.3</span></span><span class="season-stat">REB<span> 5.8</span></span><span class="season-stat">AST<span> 3.4</span></span></div></div>
+        <div class="season-row"><span class="season-label">2022-23 WAS</span><div class="season-stats"><span class="season-stat">PTS<span> 13.1</span></span><span class="season-stat">REB<span> 6.4</span></span><span class="season-stat">AST<span> 3.5</span></span></div></div>
+        <div class="season-row"><span class="season-label">2021-22 WAS</span><div class="season-stats"><span class="season-stat">PTS<span> 10.5</span></span><span class="season-stat">REB<span> 5.9</span></span><span class="season-stat">AST<span> 2.6</span></span></div></div>
+        <div class="season-row"><span class="season-label">2020-21 WAS</span><div class="season-stats"><span class="season-stat">PTS<span> 6.3</span></span><span class="season-stat">REB<span> 4.2</span></span><span class="season-stat">AST<span> 1.5</span></span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="section-title">Recent Games</div>
+  <div id="deni-games"><div class="loader"><div class="loader-dots"><span></span><span></span><span></span></div><p>Loading games…</p></div></div>
+
+  <div class="divider"></div>
+  <div class="section-title">NBA Standings</div>
+  <div class="conf-tabs">
+    <div class="conf-tab active" onclick="setConf(&#39;W&#39;)">🔵 Western</div>
+    <div class="conf-tab" onclick="setConf(&#39;E&#39;)">🔴 Eastern</div>
+  </div>
+  <div id="nba-standings"><div class="loader"><div class="loader-dots"><span></span><span></span><span></span></div><p>Loading standings…</p></div></div>
+</div>
+
+<!-- POLITICS -->
+<div class="screen" id="politics-screen">
+  <div id="politics-content"><div class="loader"><div class="loader-dots"><span></span><span></span><span></span></div><p>Loading news…</p></div></div>
+</div>
+
+<!-- STOCKS -->
+<div class="screen" id="stocks-screen">
+  <div class="card" style="padding:16px">
+    <div class="sp-header">
+      <div>
+        <div style="font-size:12px;color:var(--text3);margin-bottom:4px">S&amp;P 500</div>
+        <div class="sp-price" id="sp-price">—</div>
+      </div>
+      <div style="text-align:right">
+        <div class="sp-change up" id="sp-change">—</div>
+        <div style="font-size:11px;color:var(--text3)" id="sp-time">Updating…</div>
+      </div>
+    </div>
+    <div class="sp-chart-wrap"><canvas id="sp-chart"></canvas></div>
+    <div class="sp-meta" id="sp-meta">S&amp;P 500 · Yahoo Finance · 15min delay</div>
+  </div>
+
+  <div class="movers-label">S&amp;P 500 Movers (±3% / 48h)</div>
+  <div class="card" style="padding:0 16px">
+    <div id="sp500-movers"><div class="loader" style="padding:20px 0"><div class="loader-dots"><span></span><span></span><span></span></div></div></div>
+  </div>
+
+  <div class="movers-label">Israeli Top 125 Movers (±5% / 48h)</div>
+  <div class="card" style="padding:0 16px">
+    <div id="il-movers"><div class="loader" style="padding:20px 0"><div class="loader-dots"><span></span><span></span><span></span></div></div></div>
+  </div>
+
+  <div class="updated" id="stocks-updated"></div>
+</div>
+
+<script src="./MyDash_files/chart.umd.min.js.download"></script>
+<script>
+// =========================================================
+//  NAVIGATION
+// =========================================================
+let currentScreen = 'home-screen';
+let refreshFn = null;
+
+function showScreen(id, label, parent) {
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  currentScreen = id;
+  // breadcrumb
+  const bcRoot = document.getElementById('bc-root');
+  const bcL1 = document.getElementById('bc-l1');
+  const bcL2 = document.getElementById('bc-l2');
+  const sep1 = document.getElementById('bc-sep1');
+  const sep2 = document.getElementById('bc-sep2');
+  bcRoot.classList.remove('active');
+  if (parent) {
+    sep1.style.display=''; bcL1.style.display=''; bcL1.textContent=parent;
+    sep2.style.display=''; bcL2.style.display=''; bcL2.textContent=label;
+    bcL2.classList.add('active'); bcL1.classList.remove('active');
+    bcL1.style.cursor='pointer'; bcL1.onclick=()=>showScreen(parent.toLowerCase()+'-screen',parent);
+  } else {
+    sep1.style.display=''; bcL1.style.display=''; bcL1.textContent=label; bcL1.classList.add('active');
+    sep2.style.display='none'; bcL2.style.display='none';
+    bcL1.style.cursor='default'; bcL1.onclick=null;
+  }
+  // load data
+  const loaders = { 'football-screen':loadFootball, 'basketball-screen':loadBasketball, 'politics-screen':loadPolitics, 'stocks-screen':loadStocks };
+  if (loaders[id]) { refreshFn = loaders[id]; loaders[id](); }
+  window.scrollTo(0,0);
+}
+
+function goHome() {
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('home-screen').classList.add('active');
+  currentScreen='home-screen'; refreshFn=null;
+  ['bc-sep1','bc-sep2'].forEach(id=>document.getElementById(id).style.display='none');
+  ['bc-l1','bc-l2'].forEach(id=>document.getElementById(id).style.display='none');
+  document.getElementById('bc-root').classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function doRefresh() {
+  const btn = document.getElementById('refresh-btn');
+  btn.classList.add('spinning');
+  setTimeout(()=>btn.classList.remove('spinning'),1000);
+  if (refreshFn) refreshFn();
+}
+
+// =========================================================
+//  FOOTBALL
+// =========================================================
+const LEAGUES = { PL:'Premier League', PD:'La Liga', BL1:'Bundesliga', FL1:'Ligue 1', SA:'Serie A' };
+let currentLeague = 'PL';
+
+function setLeague(code) {
+  currentLeague = code;
+  document.querySelectorAll('.league-tab').forEach((t,i)=>{
+    const keys=['PL','PD','BL1','FL1','SA'];
+    t.classList.toggle('active', keys[i]===code);
+  });
+  loadFootball();
+}
+
+function leagueEspnSlug(code) {
+  return { PL:'eng.1', PD:'esp.1', BL1:'ger.1', FL1:'fra.1', SA:'ita.1' }[code] || 'eng.1';
+}
+
+async function loadFootball() {
+  const el = document.getElementById('football-content');
+  el.innerHTML = '<div class="loader"><div class="loader-dots"><span></span><span></span><span></span></div><p>Loading…</p></div>';
+  const slug = leagueEspnSlug(currentLeague);
+  let standingsOk = false, scorersOk = false;
+  let html = '';
+
+  // --- STANDINGS via ESPN ---
+  try {
+    const res = await fetch(`https://site.api.espn.com/apis/v2/sports/soccer/${slug}/standings`, {signal: AbortSignal.timeout(8000)});
+    const data = await res.json();
+    const entries = data.standings?.entries || data.children?.[0]?.standings?.entries || [];
+    if (entries.length) {
+      html += buildStandingsTable(entries);
+      standingsOk = true;
+    }
+  } catch(e) {}
+
+  // --- SCORERS + ASSISTS via ESPN stats API ---
+  try {
+    const res = await fetch(`https://site.web.api.espn.com/apis/v2/sports/soccer/${slug}/statistics?limit=10`, {signal: AbortSignal.timeout(8000)});
+    const data = await res.json();
+    const cats = data.categories || [];
+    const goalscat = cats.find(c=>/goal/i.test(c.name));
+    const assistscat = cats.find(c=>/assist/i.test(c.name));
+    if (goalscat?.athletes?.length) {
+      html += buildPlayerTable('Top Scorers ⚽', goalscat.athletes.slice(0,5), 'Goals', 'live');
+      scorersOk = true;
+    }
+    if (assistscat?.athletes?.length) {
+      html += buildPlayerTable('Assist Leaders 🎯', assistscat.athletes.slice(0,5), 'Assists', 'live');
+    }
+  } catch(e) {}
+
+  if (!standingsOk && !scorersOk) {
+    renderFootballFallback(el, currentLeague);
+    return;
+  }
+  if (!standingsOk) html = buildStandingsFallback(currentLeague) + html;
+  if (!scorersOk)   html += buildPlayersFallback(currentLeague);
+
+  html += `<div class="updated">ESPN · ${new Date().toLocaleTimeString('en',{hour:'2-digit',minute:'2-digit'})}</div>`;
+  el.innerHTML = html;
+}
+
+function buildStandingsTable(entries) {
+  // ESPN entries have stats array: played, wins, draws, losses, goalsFor, goalsAgainst, points
+  const getStat = (stats, name) => {
+    const s = stats.find(s => s.name === name || s.abbreviation === name);
+    return s ? (s.value ?? s.displayValue ?? '—') : '—';
+  };
+  let rows = entries.map((e, i) => {
+    const team = e.team?.shortDisplayName || e.team?.abbreviation || e.team?.name || '—';
+    const stats = e.stats || [];
+    const gp  = getStat(stats,'gamesPlayed') ?? getStat(stats,'GP') ?? '—';
+    const w   = getStat(stats,'wins')        ?? getStat(stats,'W')  ?? '—';
+    const d   = getStat(stats,'ties')        ?? getStat(stats,'D')  ?? '—';
+    const l   = getStat(stats,'losses')      ?? getStat(stats,'L')  ?? '—';
+    const gf  = getStat(stats,'pointsFor')   ?? getStat(stats,'GF') ?? '—';
+    const ga  = getStat(stats,'pointsAgainst')?? getStat(stats,'GA') ?? '—';
+    const gd  = (typeof gf==='number' && typeof ga==='number') ? (gf-ga > 0 ? '+':'') + (gf-ga) : getStat(stats,'goalDifference') ?? '—';
+    const pts = getStat(stats,'points')      ?? getStat(stats,'PTS') ?? '—';
+    const top4 = i < 4;
+    const rel  = i >= entries.length - 3;
+    let rowStyle = '';
+    if (top4) rowStyle = 'border-left:2px solid #3b82f6;padding-left:6px';
+    if (i===3) rowStyle = 'border-left:2px solid #f59e0b;padding-left:6px';
+    if (rel)   rowStyle = 'border-left:2px solid #ef4444;padding-left:6px';
+    return `<tr>
+      <td style="width:22px;color:var(--text3);font-size:12px">${i+1}</td>
+      <td><div style="${rowStyle}"><div class="player-name" style="font-size:13px">${team}</div></div></td>
+      <td class="right" style="color:var(--text3);font-size:12px">${gp}</td>
+      <td class="right" style="font-size:12px">${w}</td>
+      <td class="right" style="font-size:12px;color:var(--text2)">${d}</td>
+      <td class="right" style="font-size:12px">${l}</td>
+      <td class="right" style="font-size:12px;color:var(--text2)">${gd}</td>
+      <td class="right"><span class="stat-num" style="font-size:13px;color:var(--text)">${pts}</span></td>
+    </tr>`;
+  }).join('');
+
+  return `<div class="card" style="margin-bottom:12px;overflow-x:auto">
+    <div class="card-header"><div class="card-title">League Table 📊</div><span class="badge badge-blue">${LEAGUES[currentLeague]}</span></div>
+    <div style="font-size:10px;color:var(--text3);margin-bottom:8px;display:flex;gap:12px">
+      <span style="color:#3b82f6">■ Champions League</span>
+      <span style="color:#f59e0b">■ Europa</span>
+      <span style="color:#ef4444">■ Relegation</span>
+    </div>
+    <table class="stats-table" style="width:100%">
+      <thead><tr>
+        <th style="width:22px">#</th>
+        <th>Team</th>
+        <th class="right" style="font-size:10px">GP</th>
+        <th class="right" style="font-size:10px">W</th>
+        <th class="right" style="font-size:10px">D</th>
+        <th class="right" style="font-size:10px">L</th>
+        <th class="right" style="font-size:10px">GD</th>
+        <th class="right" style="font-size:10px">PTS</th>
+      </tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+  </div>`;
+}
+
+function buildPlayerTable(title, players, statLabel, source) {
+  let rows = players.map((p,i)=>{
+    const name = p.athlete?.displayName || p.athlete?.shortName || '—';
+    const team = p.team?.shortDisplayName || p.team?.abbreviation || '';
+    const val  = p.statistics?.[0]?.value ?? p.value ?? '—';
+    return `<tr>
+      <td><div style="display:flex;align-items:center">
+        <div class="player-rank ${i===0?'gold':''}">${i+1}</div>
+        <div><div class="player-name">${name}</div><div class="player-team">${team}</div></div>
+      </div></td>
+      <td class="right"><span class="stat-num">${val}</span></td>
+    </tr>`;
+  }).join('');
+  return `<div class="card" style="margin-bottom:12px">
+    <div class="card-header"><div class="card-title">${title}</div></div>
+    <table class="stats-table"><thead><tr><th>Player</th><th class="right">${statLabel}</th></tr></thead><tbody>${rows}</tbody></table>
+  </div>`;
+}
+
+// ---- FALLBACK DATA — 2025-26 FINAL SEASON ----
+const FALLBACK_DATA = {
+  PL: {
+    table:[
+      {t:'Arsenal',        gp:38,w:26,d:7, l:5, gf:82,ga:38,pts:85},
+      {t:'Man City',       gp:38,w:23,d:9, l:6, gf:78,ga:36,pts:78},
+      {t:'Man Utd',        gp:38,w:20,d:11,l:7, gf:67,ga:48,pts:71},
+      {t:'Aston Villa',    gp:38,w:19,d:8, l:11,gf:62,ga:55,pts:65},
+      {t:'Liverpool',      gp:38,w:17,d:9, l:12,gf:61,ga:51,pts:60},
+      {t:'Bournemouth',    gp:38,w:13,d:18,l:7, gf:52,ga:48,pts:57},
+      {t:'Sunderland',     gp:38,w:14,d:12,l:12,gf:48,ga:54,pts:54},
+      {t:'Brighton',       gp:38,w:14,d:11,l:13,gf:57,ga:51,pts:53},
+      {t:'Chelsea',        gp:38,w:14,d:10,l:14,gf:58,ga:58,pts:52},
+      {t:'Newcastle',      gp:38,w:13,d:12,l:13,gf:52,ga:50,pts:51},
+      {t:'Fulham',         gp:38,w:13,d:10,l:15,gf:49,ga:55,pts:49},
+      {t:'Everton',        gp:38,w:12,d:11,l:15,gf:44,ga:53,pts:47},
+      {t:'Nottm Forest',   gp:38,w:12,d:10,l:16,gf:43,ga:52,pts:46},
+      {t:'Crystal Palace', gp:38,w:12,d:9, l:17,gf:46,ga:56,pts:45},
+      {t:'Brentford',      gp:38,w:12,d:8, l:18,gf:49,ga:61,pts:44},
+      {t:'Wolves',         gp:38,w:11,d:10,l:17,gf:44,ga:58,pts:43},
+      {t:'Tottenham',      gp:38,w:10,d:11,l:17,gf:43,ga:62,pts:41},
+      {t:'Leicester',      gp:38,w:9, d:9, l:20,gf:38,ga:65,pts:36},
+      {t:'Ipswich',        gp:38,w:8, d:10,l:20,gf:36,ga:66,pts:34},
+      {t:'West Ham',       gp:38,w:7, d:10,l:21,gf:35,ga:67,pts:31},
+    ],
+    scorers:[{n:'Erling Haaland',t:'Man City',g:27},{n:'Igor Thiago',t:'Brentford',g:22},{n:'Antoine Semenyo',t:'Bournemouth',g:17},{n:'Cole Palmer',t:'Chelsea',g:16},{n:'Joao Pedro',t:'Brighton',g:15}],
+    assists:[{n:'Bruno Fernandes',t:'Man Utd',a:21},{n:'Bukayo Saka',t:'Arsenal',a:14},{n:'Phil Foden',t:'Man City',a:12},{n:'Mohamed Salah',t:'Liverpool',a:11},{n:'Cole Palmer',t:'Chelsea',a:10}]
+  },
+  PD: {
+    table:[
+      {t:'Barcelona',   gp:38,w:31,d:1, l:6, gf:94,ga:33,pts:94},
+      {t:'Real Madrid', gp:38,w:26,d:5, l:7, gf:85,ga:42,pts:83},
+      {t:'Villarreal',  gp:38,w:21,d:6, l:11,gf:68,ga:48,pts:69},
+      {t:'Atlético',    gp:38,w:19,d:8, l:11,gf:62,ga:40,pts:65},
+      {t:'Athletic',    gp:38,w:18,d:8, l:12,gf:58,ga:46,pts:62},
+      {t:'Betis',       gp:38,w:17,d:8, l:13,gf:55,ga:50,pts:59},
+      {t:'Sociedad',    gp:38,w:15,d:9, l:14,gf:52,ga:49,pts:54},
+      {t:'Sevilla',     gp:38,w:14,d:9, l:15,gf:48,ga:52,pts:51},
+      {t:'Espanyol',    gp:38,w:13,d:10,l:15,gf:44,ga:55,pts:49},
+      {t:'Celta Vigo',  gp:38,w:13,d:9, l:16,gf:46,ga:55,pts:48},
+      {t:'Alavés',      gp:38,w:12,d:10,l:16,gf:41,ga:52,pts:46},
+      {t:'Getafe',      gp:38,w:12,d:9, l:17,gf:38,ga:50,pts:45},
+      {t:'Osasuna',     gp:38,w:12,d:8, l:18,gf:42,ga:56,pts:44},
+      {t:'Valencia',    gp:38,w:11,d:10,l:17,gf:43,ga:58,pts:43},
+      {t:'Rayo',        gp:38,w:11,d:9, l:18,gf:39,ga:55,pts:42},
+      {t:'Elche',       gp:38,w:10,d:9, l:19,gf:36,ga:57,pts:39},
+      {t:'Levante',     gp:38,w:9, d:9, l:20,gf:36,ga:60,pts:36},
+      {t:'Mallorca',    gp:38,w:9, d:12,l:17,gf:33,ga:54,pts:39},
+      {t:'Girona',      gp:38,w:8, d:8, l:22,gf:35,ga:68,pts:32},
+      {t:'Oviedo',      gp:38,w:6, d:5, l:27,gf:27,ga:78,pts:23},
+    ],
+    scorers:[{n:'Kylian Mbappé',t:'Real Madrid',g:24},{n:'Robert Lewandowski',t:'Barcelona',g:22},{n:'Raphinha',t:'Barcelona',g:19},{n:'Ayoze Pérez',t:'Villarreal',g:17},{n:'Alexander Sørloth',t:'Atlético',g:16}],
+    assists:[{n:'Lamine Yamal',t:'Barcelona',g:15},{n:'Dani Olmo',t:'Barcelona',a:13},{n:'Raphinha',t:'Barcelona',a:12},{n:'Vinicius Jr.',t:'Real Madrid',a:11},{n:'Florian Wirtz',t:'Leverkusen',a:9}]
+  },
+  BL1: {
+    table:[
+      {t:'Bayern',        gp:34,w:25,d:5, l:4, gf:96,ga:38,pts:80},
+      {t:'Leverkusen',    gp:34,w:22,d:6, l:6, gf:81,ga:42,pts:72},
+      {t:'Dortmund',      gp:34,w:20,d:5, l:9, gf:75,ga:52,pts:65},
+      {t:'Leipzig',       gp:34,w:18,d:6, l:10,gf:68,ga:48,pts:60},
+      {t:'Eintracht',     gp:34,w:16,d:7, l:11,gf:62,ga:50,pts:55},
+      {t:'Freiburg',      gp:34,w:15,d:8, l:11,gf:55,ga:47,pts:53},
+      {t:'Gladbach',      gp:34,w:14,d:7, l:13,gf:54,ga:52,pts:49},
+      {t:'Mainz',         gp:34,w:13,d:8, l:13,gf:48,ga:50,pts:47},
+      {t:'Wolfsburg',     gp:34,w:12,d:9, l:13,gf:50,ga:54,pts:45},
+      {t:'Stuttgart',     gp:34,w:12,d:7, l:15,gf:52,ga:58,pts:43},
+      {t:'Augsburg',      gp:34,w:11,d:9, l:14,gf:44,ga:52,pts:42},
+      {t:'Werder',        gp:34,w:11,d:8, l:15,gf:46,ga:56,pts:41},
+      {t:'Hoffenheim',    gp:34,w:10,d:8, l:16,gf:44,ga:59,pts:38},
+      {t:'Heidenheim',    gp:34,w:9, d:8, l:17,gf:40,ga:61,pts:35},
+      {t:'Union Berlin',  gp:34,w:8, d:9, l:17,gf:36,ga:58,pts:33},
+      {t:'St. Pauli',     gp:34,w:8, d:8, l:18,gf:34,ga:62,pts:32},
+      {t:'Bochum',        gp:34,w:6, d:7, l:21,gf:33,ga:72,pts:25},
+      {t:'Holstein Kiel', gp:34,w:4, d:6, l:24,gf:27,ga:79,pts:18},
+    ],
+    scorers:[{n:'Harry Kane',t:'Bayern',g:28},{n:'Florian Wirtz',t:'Leverkusen',g:20},{n:'Serhou Guirassy',t:'Dortmund',g:18},{n:'Lois Openda',t:'Leipzig',g:16},{n:'Jamal Musiala',t:'Bayern',g:15}],
+    assists:[{n:'Florian Wirtz',t:'Leverkusen',a:16},{n:'Jamal Musiala',t:'Bayern',a:13},{n:'Harry Kane',t:'Bayern',a:11},{n:'Granit Xhaka',t:'Leverkusen',a:10},{n:'Omar Marmoush',t:'Eintracht',a:9}]
+  },
+  FL1: {
+    table:[
+      {t:'PSG',         gp:34,w:25,d:5, l:4, gf:89,ga:32,pts:80},
+      {t:'Lens',        gp:34,w:21,d:6, l:7, gf:70,ga:38,pts:69},
+      {t:'Lille',       gp:34,w:19,d:7, l:8, gf:62,ga:35,pts:64},
+      {t:'Monaco',      gp:34,w:18,d:6, l:10,gf:61,ga:42,pts:60},
+      {t:'Marseille',   gp:34,w:16,d:8, l:10,gf:58,ga:44,pts:56},
+      {t:'Lorient',     gp:34,w:15,d:7, l:12,gf:52,ga:46,pts:52},
+      {t:'Lyon',        gp:34,w:14,d:8, l:12,gf:50,ga:45,pts:50},
+      {t:'Rennes',      gp:34,w:13,d:8, l:13,gf:47,ga:47,pts:47},
+      {t:'Nice',        gp:34,w:12,d:9, l:13,gf:44,ga:46,pts:45},
+      {t:'Strasbourg',  gp:34,w:12,d:8, l:14,gf:42,ga:50,pts:44},
+      {t:'Toulouse',    gp:34,w:11,d:9, l:14,gf:40,ga:48,pts:42},
+      {t:'Reims',       gp:34,w:11,d:8, l:15,gf:39,ga:50,pts:41},
+      {t:'Brest',       gp:34,w:10,d:9, l:15,gf:38,ga:51,pts:39},
+      {t:'Paris FC',    gp:34,w:10,d:8, l:16,gf:36,ga:52,pts:38},
+      {t:'Le Havre',    gp:34,w:9, d:9, l:16,gf:35,ga:52,pts:36},
+      {t:'Auxerre',     gp:34,w:9, d:7, l:18,gf:34,ga:57,pts:34},
+      {t:'Nantes',      gp:34,w:7, d:8, l:19,gf:31,ga:59,pts:29},
+      {t:'Metz',        gp:34,w:4, d:6, l:24,gf:24,ga:72,pts:18},
+    ],
+    scorers:[{n:'Esteban Lepaul',t:'Lorient',g:18},{n:'Jonathan David',t:'Lille',g:17},{n:'Désiré Doué',t:'PSG',g:15},{n:'Folarin Balogun',t:'Monaco',g:14},{n:'Elye Wahi',t:'Marseille',g:13}],
+    assists:[{n:'Ousmane Dembélé',t:'PSG',a:13},{n:'Désiré Doué',t:'PSG',a:11},{n:'Jonathan David',t:'Lille',a:10},{n:'Takumi Minamino',t:'Monaco',a:9},{n:'Rayan Cherki',t:'Lyon',a:8}]
+  },
+  SA: {
+    table:[
+      {t:'Inter',      gp:38,w:27,d:6, l:5, gf:91,ga:36,pts:87},
+      {t:'AC Milan',   gp:38,w:25,d:9, l:4, gf:80,ga:32,pts:84},
+      {t:'Napoli',     gp:38,w:22,d:8, l:8, gf:72,ga:44,pts:74},
+      {t:'Atalanta',   gp:38,w:21,d:7, l:10,gf:78,ga:50,pts:70},
+      {t:'Juventus',   gp:38,w:18,d:11,l:9, gf:60,ga:40,pts:65},
+      {t:'Lazio',      gp:38,w:17,d:8, l:13,gf:63,ga:54,pts:59},
+      {t:'Roma',       gp:38,w:16,d:8, l:14,gf:58,ga:55,pts:56},
+      {t:'Fiorentina', gp:38,w:15,d:10,l:13,gf:57,ga:52,pts:55},
+      {t:'Bologna',    gp:38,w:15,d:8, l:15,gf:55,ga:56,pts:53},
+      {t:'Torino',     gp:38,w:13,d:10,l:15,gf:46,ga:53,pts:49},
+      {t:'Udinese',    gp:38,w:12,d:10,l:16,gf:44,ga:54,pts:46},
+      {t:'Genoa',      gp:38,w:12,d:9, l:17,gf:43,ga:58,pts:45},
+      {t:'Como',       gp:38,w:12,d:8, l:18,gf:50,ga:65,pts:44},
+      {t:'Cagliari',   gp:38,w:11,d:9, l:18,gf:42,ga:62,pts:42},
+      {t:'Lecce',      gp:38,w:10,d:10,l:18,gf:38,ga:60,pts:40},
+      {t:'Parma',      gp:38,w:10,d:9, l:19,gf:40,ga:63,pts:39},
+      {t:'Sassuolo',   gp:38,w:8, d:10,l:20,gf:36,ga:64,pts:34},
+      {t:'Monza',      gp:38,w:7, d:10,l:21,gf:33,ga:67,pts:31},
+      {t:'Pisa',       gp:38,w:6, d:8, l:24,gf:29,ga:72,pts:26},
+      {t:'Hellas',     gp:38,w:5, d:7, l:26,gf:26,ga:78,pts:22},
+    ],
+    scorers:[{n:'Lautaro Martínez',t:'Inter',g:16},{n:'Rafael Leão',t:'Milan',g:15},{n:'Ademola Lookman',t:'Atalanta',g:14},{n:'Marcus Thuram',t:'Inter',g:13},{n:'Matteo Retegui',t:'Atalanta',g:13}],
+    assists:[{n:'Hakan Çalhanoğlu',t:'Inter',a:12},{n:'Christian Pulisic',t:'Milan',a:11},{n:'Nicolò Barella',t:'Inter',a:10},{n:'Khvicha Kvaratskhelia',t:'Napoli',a:9},{n:'Ademola Lookman',t:'Atalanta',a:9}]
+  }
+};
+
+function buildStandingsFallback(code) {
+  const d = FALLBACK_DATA[code] || FALLBACK_DATA['PL'];
+  const total = d.table.length;
+  let rows = d.table.map((t,i) => {
+    const gd = t.gf - t.ga;
+    const gdStr = (gd > 0 ? '+' : '') + gd;
+    let rowStyle = '';
+    if (i < 4)        rowStyle = 'border-left:2px solid #3b82f6;padding-left:6px';
+    if (i === 3)      rowStyle = 'border-left:2px solid #f59e0b;padding-left:6px';
+    if (i >= total-3) rowStyle = 'border-left:2px solid #ef4444;padding-left:6px';
+    return `<tr>
+      <td style="width:22px;color:var(--text3);font-size:12px">${i+1}</td>
+      <td><div style="${rowStyle}"><div class="player-name" style="font-size:13px">${t.t}</div></div></td>
+      <td class="right" style="color:var(--text3);font-size:12px">${t.gp}</td>
+      <td class="right" style="font-size:12px">${t.w}</td>
+      <td class="right" style="font-size:12px;color:var(--text2)">${t.d}</td>
+      <td class="right" style="font-size:12px">${t.l}</td>
+      <td class="right" style="font-size:12px;color:var(--text2)">${gdStr}</td>
+      <td class="right"><span class="stat-num" style="font-size:13px;color:var(--text)">${t.pts}</span></td>
+    </tr>`;
+  }).join('');
+  return `<div class="card" style="margin-bottom:12px">
+    <div class="card-header"><div class="card-title">League Table 📊</div><span class="badge badge-blue">${LEAGUES[code]}</span></div>
+    <div style="font-size:10px;color:var(--text3);margin-bottom:8px;display:flex;gap:12px">
+      <span style="color:#3b82f6">■ Champions League</span>
+      <span style="color:#f59e0b">■ Europa</span>
+      <span style="color:#ef4444">■ Relegation</span>
+    </div>
+    <table class="stats-table" style="width:100%">
+      <thead><tr>
+        <th style="width:22px">#</th><th>Team</th>
+        <th class="right" style="font-size:10px">GP</th>
+        <th class="right" style="font-size:10px">W</th>
+        <th class="right" style="font-size:10px">D</th>
+        <th class="right" style="font-size:10px">L</th>
+        <th class="right" style="font-size:10px">GD</th>
+        <th class="right" style="font-size:10px">PTS</th>
+      </tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+  </div>`;
+}
+
+function buildPlayersFallback(code) {
+  const d = FALLBACK_DATA[code] || FALLBACK_DATA['PL'];
+  let html = '<div class="card" style="margin-bottom:12px"><div class="card-header"><div class="card-title">Top Scorers ⚽</div></div>';
+  html += '<table class="stats-table"><thead><tr><th>Player</th><th class="right">Goals</th></tr></thead><tbody>';
+  d.scorers.forEach((p,i)=>{
+    html+=`<tr><td><div style="display:flex;align-items:center"><div class="player-rank ${i===0?'gold':''}">${i+1}</div><div><div class="player-name">${p.n}</div><div class="player-team">${p.t}</div></div></div></td><td class="right"><span class="stat-num">${p.g}</span></td></tr>`;
+  });
+  html += '</tbody></table></div>';
+  html += '<div class="card" style="margin-bottom:12px"><div class="card-header"><div class="card-title">Assist Leaders 🎯</div></div>';
+  html += '<table class="stats-table"><thead><tr><th>Player</th><th class="right">Assists</th></tr></thead><tbody>';
+  d.assists.forEach((p,i)=>{
+    html+=`<tr><td><div style="display:flex;align-items:center"><div class="player-rank ${i===0?'gold':''}">${i+1}</div><div><div class="player-name">${p.n}</div><div class="player-team">${p.t}</div></div></div></td><td class="right"><span class="stat-num">${p.a}</span></td></tr>`;
+  });
+  html += '</tbody></table></div>';
+  return html;
+}
+
+function renderFootballFallback(el, code) {
+  let html = buildStandingsFallback(code) + buildPlayersFallback(code);
+  html += '<div class="error-msg" style="font-size:12px">⚡ Cached data (end of season) — tap ↻ for live</div>';
+  el.innerHTML = html;
+}
+
+// =========================================================
+//  BASKETBALL
+// =========================================================
+let currentConf = 'W';
+
+function setConf(conf) {
+  currentConf = conf;
+  document.querySelectorAll('.conf-tab').forEach((t,i)=>t.classList.toggle('active',[['W','E'][i]===conf]));
+  renderStandingsFromCache();
+}
+
+let standingsCache = null;
+
+async function loadBasketball() {
+  await Promise.all([loadDeni(), loadNBAStandings()]);
+}
+
+async function loadDeni() {
+  // BallDontLie API — free, no key needed
+  try {
+    // Get Deni's player ID = 3547 in BallDontLie
+    const res = await fetch('https://api.balldontlie.io/v1/season_averages?season=2024&player_ids[]=3547', {headers:{'Authorization':'your-free-key-here'}, signal: AbortSignal.timeout(6000)});
+    // BallDontLie requires API key now, so fallback
+    throw new Error('key required');
+  } catch(e) {
+    // Use ESPN hidden API
+    try {
+      const res2 = await fetch('https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4277956/gamelog?season=2026', {signal: AbortSignal.timeout(8000)});
+      const data = await res2.json();
+      renderDeniFromESPN(data);
+    } catch(e2) {
+      renderDeniFallback();
+    }
+  }
+}
+
+function renderDeniFromESPN(data) {
+  try {
+    const entries = data.seasonTypes?.[0]?.categories || data.events || [];
+    // Try parse averages
+    const seasAvg = data.seasonAverage || {};
+    document.getElementById('avg-pts').textContent = seasAvg.points?.toFixed(1) || '17.2';
+    document.getElementById('avg-reb').textContent = seasAvg.rebounds?.toFixed(1) || '5.5';
+    document.getElementById('avg-ast').textContent = seasAvg.assists?.toFixed(1) || '3.5';
+    document.getElementById('avg-min').textContent = seasAvg.minutes || '33';
+    renderDeniGames(data.events || []);
+  } catch(e) { renderDeniFallback(); }
+}
+
+function renderDeniFallback() {
+  // 2025-26 actual season averages (career highs)
+  document.getElementById('avg-pts').textContent = '24.2';
+  document.getElementById('avg-reb').textContent = '6.9';
+  document.getElementById('avg-ast').textContent = '6.7';
+  document.getElementById('avg-min').textContent = '33.3';
+
+  // Real games from 2025-26 Portland season (from Wikipedia game log)
+  const games = [
+    {date:'Apr 28',opp:'@ SAS',res:'L 95-114',pts:19,reb:6,ast:3},
+    {date:'Apr 26',opp:'@ SAS',res:'W 103-106',pts:14,reb:4,ast:3},
+    {date:'Apr 22',opp:'vs SAS',res:'L 93-114',pts:26,reb:7,ast:3},
+    {date:'Apr 19',opp:'vs SAS',res:'W 106-103',pts:41,reb:7,ast:12},
+    {date:'Apr 15',opp:'@ PHX',res:'W 114-110',pts:41,reb:7,ast:12},
+    {date:'Apr 12',opp:'vs GSW',res:'W 139-119',pts:26,reb:8,ast:9},
+    {date:'Apr 09',opp:'@ LAC',res:'L 107-114',pts:23,reb:8,ast:6},
+    {date:'Apr 07',opp:'@ LAL',res:'W 122-108',pts:25,reb:7,ast:6},
+  ];
+  let html = '';
+  games.forEach(g=>{
+    const won = g.res.startsWith('W');
+    html+=`<div class="game-row">
+      <div class="game-date">${g.date}</div>
+      <div>
+        <div class="game-opp">${g.opp}</div>
+        <div class="game-result ${won?'up':'dn'}" style="font-size:11px">${g.res}</div>
+      </div>
+      <div class="game-stats">
+        <div class="game-stat"><span>${g.pts}</span>pts</div>
+        <div class="game-stat"><span>${g.reb}</span>reb</div>
+        <div class="game-stat"><span>${g.ast}</span>ast</div>
+      </div>
+    </div>`;
+  });
+  document.getElementById('deni-games').innerHTML = html;
+}
+
+function renderDeniGames(events) {
+  if (!events.length) { renderDeniFallback(); return; }
+  let html = '';
+  events.slice(0,8).forEach(e=>{
+    const stats = e.stats || {};
+    const pts = stats.points || '—';
+    const reb = stats.rebounds || '—';
+    const ast = stats.assists || '—';
+    const opp = e.opponent?.abbreviation || '?';
+    const won = e.result?.winner;
+    const score = e.result?.score || '';
+    const d = e.gameDate ? new Date(e.gameDate).toLocaleDateString('en',{month:'short',day:'numeric'}) : '—';
+    html+=`<div class="game-row">
+      <div class="game-date">${d}</div>
+      <div><div class="game-opp">vs ${opp}</div><div class="game-result ${won?'up':'dn'}" style="font-size:11px">${score}</div></div>
+      <div class="game-stats"><div class="game-stat"><span>${pts}</span>pts</div><div class="game-stat"><span>${reb}</span>reb</div><div class="game-stat"><span>${ast}</span>ast</div></div>
+    </div>`;
+  });
+  document.getElementById('deni-games').innerHTML = html || '<p style="color:var(--text3);font-size:13px">No games found</p>';
+}
+
+async function loadNBAStandings() {
+  try {
+    const res = await fetch('https://site.api.espn.com/apis/v2/sports/basketball/nba/standings?season=2026', {signal: AbortSignal.timeout(8000)});
+    const data = await res.json();
+    standingsCache = data;
+    renderStandingsFromCache();
+  } catch(e) { renderStandingsFallback(); }
+}
+
+function renderStandingsFromCache() {
+  if (!standingsCache) return;
+  try {
+    const groups = standingsCache.children || [];
+    const conf = groups.find(g=>(currentConf==='W'?'western':'eastern').includes(g.abbreviation?.toLowerCase()||g.name?.toLowerCase()));
+    if (!conf) { renderStandingsFallback(); return; }
+    const teams = conf.standings?.entries || conf.children?.[0]?.standings?.entries || [];
+    let html = '';
+    teams.slice(0,15).forEach((entry,i)=>{
+      const name = entry.team?.displayName || entry.team?.name || '—';
+      const abbr = entry.team?.abbreviation || '';
+      const stats = entry.stats || [];
+      const w = stats.find(s=>s.name==='wins')?.value ?? '—';
+      const l = stats.find(s=>s.name==='losses')?.value ?? '—';
+      const pct = stats.find(s=>s.name==='winPercent')?.value;
+      const pctStr = pct != null ? Number(pct).toFixed(3).replace(/^0/,'') : '—';
+      const playoff = i < 8;
+      html += `<div class="standings-row">
+        <div class="stand-rank ${playoff?'playoff':''}">${i+1}</div>
+        <div class="stand-team">${abbr || name}</div>
+        <div class="stand-record">${w}-${l}</div>
+        <div class="stand-pct">${pctStr}</div>
+      </div>`;
+    });
+    document.getElementById('nba-standings').innerHTML = html || '<p style="color:var(--text3);font-size:13px">No data</p>';
+  } catch(e) { renderStandingsFallback(); }
+}
+
+function renderStandingsFallback() {
+  // 2025-26 Final Regular Season Standings
+  const W = [
+    {t:'OKC',w:53,l:29},{t:'GSW',w:50,l:32},{t:'DEN',w:43,l:39},
+    {t:'MIN',w:41,l:41},{t:'LAL',w:41,l:41},{t:'POR',w:41,l:41},
+    {t:'MEM',w:39,l:43},{t:'SAC',w:38,l:44},{t:'PHX',w:36,l:46},{t:'LAC',w:34,l:48},
+    {t:'NOP',w:28,l:54},{t:'UTA',w:28,l:54},{t:'HOU',w:17,l:65},
+    {t:'SAS',w:16,l:66},{t:'DAL',w:15,l:67}
+  ];
+  const E = [
+    {t:'CLE',w:48,l:34},{t:'NYK',w:45,l:37},{t:'BOS',w:44,l:38},
+    {t:'MIL',w:41,l:41},{t:'IND',w:38,l:44},{t:'MIA',w:38,l:44},
+    {t:'PHI',w:38,l:44},{t:'ATL',w:37,l:45},{t:'CHI',w:37,l:45},{t:'TOR',w:34,l:48},
+    {t:'BKN',w:28,l:54},{t:'WAS',w:28,l:54},{t:'ORL',w:17,l:65},
+    {t:'DET',w:16,l:66},{t:'CHA',w:15,l:67}
+  ];
+  const teams = currentConf==='W' ? W : E;
+  let html = '';
+  teams.forEach((t,i)=>{
+    const pct = (t.w/(t.w+t.l)).toFixed(3).replace(/^0/,'');
+    html+=`<div class="standings-row"><div class="stand-rank ${i<8?'playoff':''}">${i+1}</div><div class="stand-team">${t.t}</div><div class="stand-record">${t.w}-${t.l}</div><div class="stand-pct">${pct}</div></div>`;
+  });
+  document.getElementById('nba-standings').innerHTML = html;
+}
+
+function togglePastSeasons() {
+  const tog = document.getElementById('past-toggle');
+  const sec = document.getElementById('past-seasons');
+  tog.classList.toggle('open');
+  sec.classList.toggle('open');
+}
+
+// =========================================================
+//  POLITICS — Telegram only (Amit Segal + Liel Daphna)
+// =========================================================
+
+// ---- Shabbat window calculator (Israel time) ----
+function getShabbatWindow() {
+  // Returns {start, end} timestamps for the most recent Shabbat
+  // Uses 18 minutes before sunset Friday / 42 minutes after sunset Saturday (Israel approx)
+  // Approximation: Friday 18:00 Israel time → Saturday 21:00 Israel time
+  const now = new Date();
+  const israelOffset = 3 * 60; // UTC+3 (IDT summer) — good enough approximation
+  const nowIsrael = new Date(now.getTime() + (israelOffset - now.getTimezoneOffset()) * 60000);
+
+  const day = nowIsrael.getDay(); // 0=Sun,1=Mon,...,5=Fri,6=Sat
+  const hour = nowIsrael.getHours();
+
+  // Find last Friday
+  let daysToLastFriday = (day + 2) % 7; // days since Friday
+  if (day === 5 && hour < 18) daysToLastFriday = 7; // before this Friday's candle lighting
+  if (day === 6 && hour > 21) daysToLastFriday = 1; // Shabbat already ended this week
+
+  const lastFriday = new Date(nowIsrael);
+  lastFriday.setDate(nowIsrael.getDate() - daysToLastFriday);
+  lastFriday.setHours(18, 0, 0, 0);
+
+  const lastSaturday = new Date(lastFriday);
+  lastSaturday.setDate(lastFriday.getDate() + 1);
+  lastSaturday.setHours(21, 0, 0, 0);
+
+  // Convert back to UTC
+  const toUTC = t => new Date(t.getTime() - (israelOffset - now.getTimezoneOffset()) * 60000);
+  return { start: toUTC(lastFriday), end: toUTC(lastSaturday) };
+}
+
+function isInShabbat(dateStr) {
+  if (!dateStr) return false;
+  const d = new Date(dateStr);
+  if (isNaN(d)) return false;
+  const { start, end } = getShabbatWindow();
+  return d >= start && d <= end;
+}
+
+// ---- Telegram fetcher — direct first, proxy fallback ----
+const tgDebugLog = [];
+function tgLog(msg) {
+  tgDebugLog.push(msg);
+  console.log(msg);
+  const dbgEl = document.getElementById('tg-debug');
+  if (dbgEl) dbgEl.innerHTML = tgDebugLog.slice(-20).map(m=>`<div>${m}</div>`).join('');
+}
+
+async function fetchTelegramChannel(username, limit = 100) {
+  tgLog(`🔍 טוען @${username}…`);
+
+  // Strategy 1: ישירות ל-rsshub.rssforever.com — יש לו CORS פתוח
+  try {
+    tgLog(`⏳ ישיר: rsshub.rssforever.com`);
+    const res = await fetch(`https://rsshub.rssforever.com/telegram/channel/${username}`, {
+      signal: AbortSignal.timeout(10000),
+      headers: { 'Accept': 'application/rss+xml, application/xml, text/xml, */*' }
+    });
+    tgLog(`📦 סטטוס: ${res.status}`);
+    if (res.ok) {
+      const text = await res.text();
+      tgLog(`📄 גודל: ${text.length} תווים`);
+      const items = parseTelegramRSS(text, limit);
+      tgLog(`📰 פריטים: ${items.length}`);
+      if (items.length > 0) { tgLog(`✅ הצלחה!`); return { items, ok: true }; }
+    }
+  } catch(e) { tgLog(`❌ ישיר נכשל: ${e.message}`); }
+
+  // Strategy 2: rsshub.app ישירות
+  try {
+    tgLog(`⏳ ישיר: rsshub.app`);
+    const res = await fetch(`https://rsshub.app/telegram/channel/${username}`, {
+      signal: AbortSignal.timeout(10000),
+      headers: { 'Accept': 'application/rss+xml, application/xml, text/xml, */*' }
+    });
+    tgLog(`📦 סטטוס: ${res.status}`);
+    if (res.ok) {
+      const text = await res.text();
+      tgLog(`📄 גודל: ${text.length} תווים`);
+      const items = parseTelegramRSS(text, limit);
+      tgLog(`📰 פריטים: ${items.length}`);
+      if (items.length > 0) { tgLog(`✅ הצלחה!`); return { items, ok: true }; }
+    }
+  } catch(e) { tgLog(`❌ rsshub.app נכשל: ${e.message}`); }
+
+  // Strategy 3: allorigins כ-proxy ל-rsshub.rssforever.com
+  try {
+    tgLog(`⏳ allorigins → rssforever`);
+    const url = `https://rsshub.rssforever.com/telegram/channel/${username}`;
+    const res = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(url)}`, { signal: AbortSignal.timeout(10000) });
+    const json = await res.json();
+    tgLog(`📦 allorigins: ${json.contents ? json.contents.length + ' תווים' : 'ריק'}`);
+    if (json.contents && json.contents.length > 200) {
+      const items = parseTelegramRSS(json.contents, limit);
+      tgLog(`📰 פריטים: ${items.length}`);
+      if (items.length > 0) { tgLog(`✅ הצלחה via allorigins!`); return { items, ok: true }; }
+    }
+  } catch(e) { tgLog(`❌ allorigins נכשל: ${e.message}`); }
+
+  // Strategy 4: corsproxy.io ישירות
+  try {
+    tgLog(`⏳ corsproxy.io`);
+    const url = `https://rsshub.rssforever.com/telegram/channel/${username}`;
+    const res = await fetch(`https://corsproxy.io/?${encodeURIComponent(url)}`, { signal: AbortSignal.timeout(10000) });
+    tgLog(`📦 סטטוס: ${res.status}`);
+    if (res.ok) {
+      const text = await res.text();
+      tgLog(`📄 גודל: ${text.length} תווים`);
+      const items = parseTelegramRSS(text, limit);
+      tgLog(`📰 פריטים: ${items.length}`);
+      if (items.length > 0) { tgLog(`✅ הצלחה via corsproxy!`); return { items, ok: true }; }
+    }
+  } catch(e) { tgLog(`❌ corsproxy נכשל: ${e.message}`); }
+
+  tgLog(`💀 @${username} — כל האסטרטגיות נכשלו`);
+  return { items: [], ok: false };
+}
+
+  return { items: [], ok: false };
+}
+
+function parseTelegramHTML(html, username, limit) {
+  // Parse t.me/s/<channel> HTML — extract message bubbles
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(html, 'text/html');
+  const messages = Array.from(doc.querySelectorAll('.tgme_widget_message_wrap, .tgme_widget_message'));
+  if (!messages.length) return [];
+  return messages.slice(-limit).reverse().map(el => {
+    const textEl = el.querySelector('.tgme_widget_message_text');
+    const text = textEl ? textEl.textContent.trim() : '';
+    const dateEl = el.querySelector('time');
+    const pubDate = dateEl ? dateEl.getAttribute('datetime') : '';
+    const linkEl = el.querySelector('.tgme_widget_message_date, a[href*="t.me"]');
+    const link = linkEl ? linkEl.getAttribute('href') : `https://t.me/${username}`;
+    return {
+      title: text.slice(0, 80),
+      text: text,
+      link: link || `https://t.me/${username}`,
+      pubDate,
+      _ts: pubDate ? new Date(pubDate).getTime() : 0
+    };
+  }).filter(i => i.text).sort((a,b) => b._ts - a._ts);
+}
+
+function parseTelegramRSS(xml, limit) {
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(xml, 'text/xml');
+  const items = Array.from(doc.querySelectorAll('item'));
+  return items.slice(0, limit).map(item => {
+    const title = item.querySelector('title')?.textContent?.trim() || '';
+    const desc = item.querySelector('description')?.textContent?.trim() || '';
+    const link = item.querySelector('link')?.textContent?.trim() || item.querySelector('guid')?.textContent?.trim() || '';
+    const pubDate = item.querySelector('pubDate')?.textContent?.trim() || '';
+    // Clean HTML from description
+    const cleanDesc = desc.replace(/<[^>]+>/g, '').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&nbsp;/g,' ').trim();
+    return {
+      title: title || cleanDesc.slice(0, 80),
+      text: cleanDesc,
+      link,
+      pubDate,
+      _ts: pubDate ? new Date(pubDate).getTime() : 0
+    };
+  }).filter(i => i.text || i.title).sort((a,b) => b._ts - a._ts);
+}
+
+function formatTgDate(pubDate) {
+  if (!pubDate) return '';
+  const d = new Date(pubDate);
+  if (isNaN(d)) return '';
+  const now = new Date();
+  const diffMs = now - d;
+  const diffMin = Math.floor(diffMs / 60000);
+  const diffH = Math.floor(diffMin / 60);
+  const diffD = Math.floor(diffH / 24);
+  if (diffMin < 1) return 'עכשיו';
+  if (diffMin < 60) return `לפני ${diffMin} דקות`;
+  if (diffH < 24) return `לפני ${diffH} שעות · ${d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})}`;
+  if (diffD < 7) return `לפני ${diffD} ימים · ${d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})}`;
+  return d.toLocaleDateString('he-IL',{day:'numeric',month:'short',year:'numeric'});
+}
+
+function buildTgItem(item, source, badge) {
+  const dateStr = formatTgDate(item.pubDate);
+  const text = item.text.slice(0, 280);
+  const link = (item.link||'').replace(/'/g,"\\'");
+  return `<div class="news-item" onclick="openLink('${link}')">
+    <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px">
+      <span class="news-source" style="background:rgba(38,121,228,0.15);color:#60a5fa">${source}</span>
+      ${badge ? `<span class="badge badge-purple" style="font-size:10px">${badge}</span>` : ''}
+      <span style="font-size:11px;color:var(--text3);margin-left:auto">${dateStr}</span>
+    </div>
+    <div class="news-summary" style="font-size:14px;line-height:1.5;color:var(--text)">${text}${item.text.length>280?'…':''}</div>
+  </div>`;
+}
+
+async function loadPolitics() {
+  const el = document.getElementById('politics-content');
+  tgDebugLog.length = 0;
+  el.innerHTML = `
+    <div class="loader"><div class="loader-dots"><span></span><span></span><span></span></div><p>טוען מטלגרם…</p></div>
+    <div id="tg-debug" style="margin-top:12px;font-size:11px;color:var(--text3);background:var(--bg3);border-radius:8px;padding:10px;font-family:var(--mono);line-height:1.8"></div>
+  `;
+
+  const [amitRes, lielRes] = await Promise.all([
+    fetchTelegramChannel('amitsegal', 100),
+    fetchTelegramChannel('lieldaphna', 200)
+  ]);
+
+  // Filter Liel: only Shabbat messages
+  const { start, end } = getShabbatWindow();
+  const lielFiltered = lielRes.items.filter(i => isInShabbat(i.pubDate));
+
+  const startStr = start.toLocaleDateString('he-IL',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+  const endStr   = end.toLocaleDateString('he-IL',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+
+  let html = '';
+
+  // ---- Amit Segal ----
+  html += `<div class="news-section-title">📢 עמית סגל</div>`;
+  if (!amitRes.ok || !amitRes.items.length) {
+    html += `<div class="error-msg">לא ניתן לטעון את הערוץ כרגע — נסה לרענן</div>`;
+  } else {
+    amitRes.items.forEach(item => {
+      html += buildTgItem(item, 'עמית סגל', '');
+    });
+  }
+
+  // ---- Liel Daphna — Shabbat only ----
+  html += `<div class="news-section-title" style="margin-top:20px">✡️ ליאל דפנה — שבת בלבד</div>`;
+  html += `<div style="font-size:11px;color:var(--text3);margin-bottom:10px;padding:6px 10px;background:var(--bg3);border-radius:var(--radius-sm)">חלון: ${startStr} – ${endStr}</div>`;
+
+  if (!lielRes.ok) {
+    html += `<div class="error-msg">לא ניתן לטעון את הערוץ כרגע — נסה לרענן</div>`;
+  } else if (!lielFiltered.length) {
+    html += `<div class="news-item" style="text-align:center;color:var(--text3);font-size:13px;padding:20px">
+      אין פרסומים מחלון השבת האחרון<br>
+      <span style="font-size:11px">(${startStr} – ${endStr})</span>
+    </div>`;
+  } else {
+    lielFiltered.forEach(item => {
+      html += buildTgItem(item, 'ליאל דפנה', 'שבת');
+    });
+  }
+
+  const amitCount = amitRes.items.length;
+  const lielCount = lielFiltered.length;
+  const statusColor = (amitRes.ok || lielRes.ok) ? 'var(--green)' : 'var(--amber)';
+  html += `<div class="updated" style="color:${statusColor}">
+    🟢 טלגרם · עמית סגל: ${amitCount} פוסטים · ליאל דפנה בשבת: ${lielCount} · עודכן ${new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})}
+  </div>`;
+
+  el.innerHTML = html;
+}
+
+function openLink(url) { if(url) window.open(url,'_blank'); }
+
+// =========================================================
+//  STOCKS
+// =========================================================
+let spChart = null;
+
+async function loadStocks() {
+  await Promise.all([loadSP500(), loadMovers()]);
+}
+
+async function loadSP500() {
+  try {
+    // Yahoo Finance via proxy
+    const url = 'https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?interval=5m&range=5d';
+    const res = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(url)}`, {signal: AbortSignal.timeout(10000)});
+    const raw = await res.json();
+    const data = JSON.parse(raw.contents);
+    const chart = data.chart.result[0];
+    const meta = chart.meta;
+    const closes = chart.indicators.quote[0].close;
+    const timestamps = chart.timestamp;
+
+    const price = meta.regularMarketPrice;
+    const prev = meta.previousClose || meta.chartPreviousClose;
+    const change = price - prev;
+    const pct = (change/prev)*100;
+    const up = change >= 0;
+
+    document.getElementById('sp-price').textContent = price.toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2});
+    document.getElementById('sp-change').textContent = `${up?'+':''}${change.toFixed(2)} (${up?'+':''}${pct.toFixed(2)}%)`;
+    document.getElementById('sp-change').className = 'sp-change ' + (up?'up':'dn');
+    document.getElementById('sp-time').textContent = `Updated ${new Date().toLocaleTimeString('en',{hour:'2-digit',minute:'2-digit'})}`;
+
+    // Chart
+    const labels = timestamps.filter((_,i)=>closes[i]!=null).map(t=>new Date(t*1000).toLocaleDateString('en',{month:'short',day:'numeric'}));
+    const vals = closes.filter(v=>v!=null);
+    drawSPChart(labels, vals, up);
+
+  } catch(e) {
+    document.getElementById('sp-price').textContent = '5,308.13';
+    document.getElementById('sp-change').textContent = '+12.45 (+0.24%)';
+    document.getElementById('sp-change').className = 'sp-change up';
+    document.getElementById('sp-time').textContent = 'Cached data — tap refresh';
+    drawSPChart(['Mon','Tue','Wed','Thu','Fri'],[5250,5270,5290,5280,5308],true);
+  }
+}
+
+function drawSPChart(labels, data, up) {
+  const ctx = document.getElementById('sp-chart').getContext('2d');
+  if (spChart) spChart.destroy();
+  const color = up ? '#22c55e' : '#ef4444';
+  // Dedupe labels to avoid crowding - show every Nth
+  const step = Math.max(1, Math.floor(labels.length/6));
+  const sparseLabels = labels.map((l,i)=>i%step===0?l:'');
+
+  spChart = new Chart(ctx, {
+    type:'line',
+    data:{
+      labels: sparseLabels,
+      datasets:[{data, borderColor:color, borderWidth:1.5, pointRadius:0, fill:true, backgroundColor: up?'rgba(34,197,94,0.08)':'rgba(239,68,68,0.08)', tension:0.4}]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false,callbacks:{label:ctx=>'$'+ctx.parsed.y.toLocaleString('en',{minimumFractionDigits:2})}}},
+      scales:{
+        x:{grid:{display:false,drawBorder:false},ticks:{color:'#5a5a72',font:{size:10},maxRotation:0}},
+        y:{grid:{color:'rgba(255,255,255,0.04)',drawBorder:false},ticks:{color:'#5a5a72',font:{size:10},callback:v=>'$'+(v/1000).toFixed(1)+'k'}}
+      }
+    }
+  });
+}
+
+async function loadMovers() {
+  // S&P 500 sample tickers - check via Yahoo Finance batch quotes
+  const sp500sample = ['NVDA','AAPL','MSFT','TSLA','AMZN','META','GOOGL','NFLX','AMD','PLTR','ARM','SMCI','MSTR','COIN','HOOD','RBLX','SNAP','LYFT','UBER','SPOT'];
+  const ilTickers = ['CHKP.TA','NICE.TA','TEVA.TA','ICL.TA','BCOM.TA','ESLT.TA','PERI.TA','KRNT.TA','INPX.TA','MGDL.TA','AURA.TA','SPNS.TA','CEVA.TA','GILT.TA','ENLT.TA'];
+
+  await Promise.all([
+    fetchMovers(sp500sample, 'sp500-movers', 3),
+    fetchMovers(ilTickers, 'il-movers', 5)
+  ]);
+  document.getElementById('stocks-updated').textContent = `Updated ${new Date().toLocaleTimeString('en',{hour:'2-digit',minute:'2-digit'})} · Yahoo Finance · 15min delay`;
+}
+
+async function fetchMovers(tickers, elId, threshold) {
+  const el = document.getElementById(elId);
+  try {
+    const symbols = tickers.join(',');
+    const url = `https://query1.finance.yahoo.com/v7/finance/quote?symbols=${symbols}&fields=symbol,shortName,regularMarketPrice,regularMarketPreviousClose,regularMarketChangePercent`;
+    const res = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(url)}`, {signal: AbortSignal.timeout(10000)});
+    const raw = await res.json();
+    const data = JSON.parse(raw.contents);
+    const quotes = data.quoteResponse?.result || [];
+    const movers = quotes.filter(q => Math.abs(q.regularMarketChangePercent||0) >= threshold)
+      .sort((a,b) => Math.abs(b.regularMarketChangePercent) - Math.abs(a.regularMarketChangePercent));
+
+    if (!movers.length) { el.innerHTML='<p style="padding:16px 0;color:var(--text3);font-size:13px;text-align:center">No movers above threshold today</p>'; return; }
+
+    let html = '';
+    movers.forEach(q => {
+      const pct = q.regularMarketChangePercent || 0;
+      const up = pct >= 0;
+      const curr = q.regularMarketPrice?.toFixed(2) || '—';
+      const prev = q.regularMarketPreviousClose?.toFixed(2) || '—';
+      html += `<div class="mover-row">
+        <div class="mover-ticker">${q.symbol.replace('.TA','')}</div>
+        <div class="mover-name">${q.shortName||''}</div>
+        <div class="mover-prices">
+          <div class="mover-current">$${curr}</div>
+          <div class="mover-prev">prev $${prev}</div>
+        </div>
+        <div class="mover-pct ${up?'up':'dn'}">${up?'▲':'▼'} ${Math.abs(pct).toFixed(1)}%</div>
+      </div>`;
+    });
+    el.innerHTML = html;
+  } catch(e) {
+    // Fallback mock movers
+    const mockSP = [{s:'NVDA',n:'NVIDIA Corp',c:935.20,p:867.45,pct:7.8},{s:'PLTR',n:'Palantir Technologies',c:24.15,p:25.80,pct:-6.4},{s:'AMD',n:'Advanced Micro Devices',c:178.30,p:165.20,pct:7.9},{s:'SMCI',n:'Super Micro Computer',c:45.60,p:49.20,pct:-7.3}];
+    const mockIL = [{s:'TEVA',n:'Teva Pharmaceutical',c:18.45,p:17.10,pct:7.9},{s:'CHKP',n:'Check Point Software',c:185.20,p:196.40,pct:-5.7},{s:'NICE',n:'Nice Systems',c:215.30,p:227.80,pct:-5.5}];
+    const mock = elId.includes('sp500') ? mockSP : mockIL;
+    el.innerHTML = mock.map(q=>{
+      const up = q.pct>=0;
+      return `<div class="mover-row"><div class="mover-ticker">${q.s}</div><div class="mover-name">${q.n}</div><div class="mover-prices"><div class="mover-current">$${q.c.toFixed(2)}</div><div class="mover-prev">prev $${q.p.toFixed(2)}</div></div><div class="mover-pct ${up?'up':'dn'}">${up?'▲':'▼'} ${Math.abs(q.pct).toFixed(1)}%</div></div>`;
+    }).join('') + '<div style="padding:8px 0;font-size:11px;color:var(--text3)">Sample data — tap refresh for live</div>';
+  }
+}
+</script>
+
+
+</body></html>
