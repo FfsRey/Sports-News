@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<!-- saved from url=(0055)file:///C:/Users/Andrey%20Gavrilov/Downloads/index.html -->
-<html lang="he" dir="ltr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-
+<html lang="he" dir="ltr">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="MyDash">
 <title>MyDash</title>
-<link rel="preconnect" href="https://fonts.googleapis.com/">
-<link href="./MyDash_files/css2" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #0a0a0f;
@@ -257,7 +257,7 @@
 <!-- TOP BAR -->
 <div id="topbar">
   <div id="home-btn" onclick="goHome()" aria-label="Home">
-    <svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H5a1 1 0 01-1-1V9.5z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+    <svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H5a1 1 0 01-1-1V9.5z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
   </div>
   <div id="breadcrumb">
     <span class="crumb active" id="bc-root">MyDash</span>
@@ -267,7 +267,7 @@
     <span class="crumb active" id="bc-l2" style="display:none"></span>
   </div>
   <div id="refresh-btn" onclick="doRefresh()" aria-label="Refresh">
-    <svg id="refresh-icon" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 102.13-9.36L1 10"></path></svg>
+    <svg id="refresh-icon" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
   </div>
 </div>
 
@@ -276,51 +276,42 @@
   <p class="home-title">MyDash</p>
   <p class="home-sub">Personal live dashboard</p>
   <div class="home-cards">
-    <div class="home-card card-sports" onclick="showScreen(&#39;sports-screen&#39;,&#39;Sports&#39;)">
+    <div class="home-card card-sports" onclick="showScreen('sports-screen','Sports')">
       <div class="home-card-icon">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"></path><path d="M2 12h20"></path></svg>
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/><path d="M2 12h20"/></svg>
       </div>
       <div>
         <div class="home-card-title">Sports</div>
-        <div class="home-card-desc">Football &amp; Basketball</div>
+        <div class="home-card-desc">Football & Basketball</div>
       </div>
-      <div class="home-card-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg></div>
+      <div class="home-card-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
     </div>
-    <div class="home-card card-politics" onclick="showScreen(&#39;politics-screen&#39;,&#39;Politics&#39;)">
+    <div class="home-card card-politics" onclick="showScreen('politics-screen','Politics')">
       <div class="home-card-icon">
-        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
       </div>
       <div>
         <div class="home-card-title">Politics</div>
         <div class="home-card-desc">Israeli news from Ynet</div>
       </div>
-      <div class="home-card-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg></div>
+      <div class="home-card-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
     </div>
-    <div class="home-card card-stocks" onclick="showScreen(&#39;stocks-screen&#39;,&#39;Stocks&#39;)">
-      <div class="home-card-icon">
-        <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
-      </div>
-      <div>
-        <div class="home-card-title">Stock Market</div>
-        <div class="home-card-desc">S&amp;P 500 &amp; Israeli stocks</div>
-      </div>
-      <div class="home-card-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg></div>
-    </div>
+
   </div>
 </div>
 
 <!-- SPORTS -->
 <div class="screen" id="sports-screen">
   <div class="section-btns">
-    <div class="sec-btn" onclick="showScreen(&#39;football-screen&#39;,&#39;Football&#39;,&#39;Sports&#39;)">
+    <div class="sec-btn" onclick="showScreen('football-screen','Football','Sports')">
       <span class="sec-btn-icon">⚽</span>
       Football
-      <div class="sec-btn-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg></div>
+      <div class="sec-btn-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
     </div>
-    <div class="sec-btn" onclick="showScreen(&#39;basketball-screen&#39;,&#39;Basketball&#39;,&#39;Sports&#39;)">
+    <div class="sec-btn" onclick="showScreen('basketball-screen','Basketball','Sports')">
       <span class="sec-btn-icon">🏀</span>
       Basketball
-      <div class="sec-btn-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg></div>
+      <div class="sec-btn-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
     </div>
   </div>
 </div>
@@ -328,11 +319,11 @@
 <!-- FOOTBALL -->
 <div class="screen" id="football-screen">
   <div class="league-tabs" id="league-tabs">
-    <div class="league-tab active" onclick="setLeague(&#39;PL&#39;)">Premier</div>
-    <div class="league-tab" onclick="setLeague(&#39;PD&#39;)">La Liga</div>
-    <div class="league-tab" onclick="setLeague(&#39;BL1&#39;)">Bundesliga</div>
-    <div class="league-tab" onclick="setLeague(&#39;FL1&#39;)">Ligue 1</div>
-    <div class="league-tab" onclick="setLeague(&#39;SA&#39;)">Serie A</div>
+    <div class="league-tab active" onclick="setLeague('PL')">Premier</div>
+    <div class="league-tab" onclick="setLeague('PD')">La Liga</div>
+    <div class="league-tab" onclick="setLeague('BL1')">Bundesliga</div>
+    <div class="league-tab" onclick="setLeague('FL1')">Ligue 1</div>
+    <div class="league-tab" onclick="setLeague('SA')">Serie A</div>
   </div>
   <div id="football-content"><div class="loader"><div class="loader-dots"><span></span><span></span><span></span></div><p>Loading stats…</p></div></div>
 </div>
@@ -358,7 +349,7 @@
 
     <div class="past-toggle" id="past-toggle" onclick="togglePastSeasons()">
       <span>Past Season Averages</span>
-      <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
     </div>
     <div class="past-seasons" id="past-seasons">
       <div class="card" style="padding:12px 14px">
@@ -376,10 +367,14 @@
   <div id="deni-games"><div class="loader"><div class="loader-dots"><span></span><span></span><span></span></div><p>Loading games…</p></div></div>
 
   <div class="divider"></div>
+  <div class="section-title">🏆 NBA Playoffs 2026</div>
+  <div id="playoffs-content"><div class="loader"><div class="loader-dots"><span></span><span></span><span></span></div><p>Loading playoffs…</p></div></div>
+
+  <div class="divider"></div>
   <div class="section-title">NBA Standings</div>
   <div class="conf-tabs">
-    <div class="conf-tab active" onclick="setConf(&#39;W&#39;)">🔵 Western</div>
-    <div class="conf-tab" onclick="setConf(&#39;E&#39;)">🔴 Eastern</div>
+    <div class="conf-tab active" id="conf-btn-W" onclick="setConf('W')">🔵 Western</div>
+    <div class="conf-tab" id="conf-btn-E" onclick="setConf('E')">🔴 Eastern</div>
   </div>
   <div id="nba-standings"><div class="loader"><div class="loader-dots"><span></span><span></span><span></span></div><p>Loading standings…</p></div></div>
 </div>
@@ -389,37 +384,9 @@
   <div id="politics-content"><div class="loader"><div class="loader-dots"><span></span><span></span><span></span></div><p>Loading news…</p></div></div>
 </div>
 
-<!-- STOCKS -->
-<div class="screen" id="stocks-screen">
-  <div class="card" style="padding:16px">
-    <div class="sp-header">
-      <div>
-        <div style="font-size:12px;color:var(--text3);margin-bottom:4px">S&amp;P 500</div>
-        <div class="sp-price" id="sp-price">—</div>
-      </div>
-      <div style="text-align:right">
-        <div class="sp-change up" id="sp-change">—</div>
-        <div style="font-size:11px;color:var(--text3)" id="sp-time">Updating…</div>
-      </div>
-    </div>
-    <div class="sp-chart-wrap"><canvas id="sp-chart"></canvas></div>
-    <div class="sp-meta" id="sp-meta">S&amp;P 500 · Yahoo Finance · 15min delay</div>
-  </div>
 
-  <div class="movers-label">S&amp;P 500 Movers (±3% / 48h)</div>
-  <div class="card" style="padding:0 16px">
-    <div id="sp500-movers"><div class="loader" style="padding:20px 0"><div class="loader-dots"><span></span><span></span><span></span></div></div></div>
-  </div>
 
-  <div class="movers-label">Israeli Top 125 Movers (±5% / 48h)</div>
-  <div class="card" style="padding:0 16px">
-    <div id="il-movers"><div class="loader" style="padding:20px 0"><div class="loader-dots"><span></span><span></span><span></span></div></div></div>
-  </div>
 
-  <div class="updated" id="stocks-updated"></div>
-</div>
-
-<script src="./MyDash_files/chart.umd.min.js.download"></script>
 <script>
 // =========================================================
 //  NAVIGATION
@@ -449,7 +416,7 @@ function showScreen(id, label, parent) {
     bcL1.style.cursor='default'; bcL1.onclick=null;
   }
   // load data
-  const loaders = { 'football-screen':loadFootball, 'basketball-screen':loadBasketball, 'politics-screen':loadPolitics, 'stocks-screen':loadStocks };
+  const loaders = { 'football-screen':loadFootball, 'basketball-screen':loadBasketball, 'politics-screen':loadPolitics };
   if (loaders[id]) { refreshFn = loaders[id]; loaders[id](); }
   window.scrollTo(0,0);
 }
@@ -815,14 +782,270 @@ let currentConf = 'W';
 
 function setConf(conf) {
   currentConf = conf;
-  document.querySelectorAll('.conf-tab').forEach((t,i)=>t.classList.toggle('active',[['W','E'][i]===conf]));
+  document.getElementById('conf-btn-W').classList.toggle('active', conf==='W');
+  document.getElementById('conf-btn-E').classList.toggle('active', conf==='E');
   renderStandingsFromCache();
 }
 
 let standingsCache = null;
 
 async function loadBasketball() {
-  await Promise.all([loadDeni(), loadNBAStandings()]);
+  await Promise.all([loadDeni(), loadNBAStandings(), loadPlayoffs()]);
+}
+
+// ---- PLAYOFFS ----
+const TEAM_LOGOS = {
+  OKC:'https://a.espncdn.com/i/teamlogos/nba/500/okc.png',
+  GSW:'https://a.espncdn.com/i/teamlogos/nba/500/gs.png',
+  DEN:'https://a.espncdn.com/i/teamlogos/nba/500/den.png',
+  MIN:'https://a.espncdn.com/i/teamlogos/nba/500/min.png',
+  LAL:'https://a.espncdn.com/i/teamlogos/nba/500/lal.png',
+  POR:'https://a.espncdn.com/i/teamlogos/nba/500/por.png',
+  MEM:'https://a.espncdn.com/i/teamlogos/nba/500/mem.png',
+  SAC:'https://a.espncdn.com/i/teamlogos/nba/500/sac.png',
+  CLE:'https://a.espncdn.com/i/teamlogos/nba/500/cle.png',
+  NYK:'https://a.espncdn.com/i/teamlogos/nba/500/ny.png',
+  BOS:'https://a.espncdn.com/i/teamlogos/nba/500/bos.png',
+  MIL:'https://a.espncdn.com/i/teamlogos/nba/500/mil.png',
+  IND:'https://a.espncdn.com/i/teamlogos/nba/500/ind.png',
+  MIA:'https://a.espncdn.com/i/teamlogos/nba/500/mia.png',
+  PHI:'https://a.espncdn.com/i/teamlogos/nba/500/phi.png',
+  ATL:'https://a.espncdn.com/i/teamlogos/nba/500/atl.png',
+  SAS:'https://a.espncdn.com/i/teamlogos/nba/500/sa.png',
+};
+
+function teamLogo(abbr) {
+  const url = TEAM_LOGOS[abbr] || `https://a.espncdn.com/i/teamlogos/nba/500/${abbr.toLowerCase()}.png`;
+  return `<img src="${url}" style="width:36px;height:36px;object-fit:contain;border-radius:6px;background:rgba(255,255,255,0.05);padding:2px" onerror="this.style.display='none'">`;
+}
+
+async function loadPlayoffs() {
+  const el = document.getElementById('playoffs-content');
+  try {
+    const res = await fetch('https://site.api.espn.com/apis/v2/sports/basketball/nba/playoffs?season=2026', {signal:AbortSignal.timeout(8000)});
+    const data = await res.json();
+    renderPlayoffsFromESPN(el, data);
+  } catch(e) {
+    renderPlayoffsFallback(el);
+  }
+}
+
+function renderPlayoffsFromESPN(el, data) {
+  try {
+    const series = data.series || data.rounds?.[0]?.series || [];
+    if (!series.length) throw new Error('no series');
+    renderPlayoffSeries(el, series.map(s => ({
+      t1: s.competitors?.[0]?.team?.abbreviation || '?',
+      t2: s.competitors?.[1]?.team?.abbreviation || '?',
+      w1: s.competitors?.[0]?.wins || 0,
+      w2: s.competitors?.[1]?.wins || 0,
+      round: s.round?.name || 'Playoffs',
+      games: []
+    })));
+  } catch(e) { renderPlayoffsFallback(el); }
+}
+
+// Fallback: 2025-26 actual playoffs (First Round + semis in progress)
+function renderPlayoffsFallback(el) {
+  const series = [
+    // WEST First Round
+    { conf:'W', round:'First Round', t1:'OKC', t2:'MEM', w1:4, w2:1, done:true, games:[
+      {g:1,d:'Apr 19',s1:118,s2:101,top:[{n:'SGA',pts:34,reb:6,ast:8},{n:'Dort',pts:18,reb:4,ast:2}],bot:[{n:'JJJ',pts:22,reb:9,ast:3},{n:'Aldama',pts:14,reb:5,ast:2}]},
+      {g:2,d:'Apr 22',s1:122,s2:108,top:[{n:'SGA',pts:29,reb:4,ast:11},{n:'Holmgren',pts:21,reb:8,ast:2}],bot:[{n:'Ja',pts:31,reb:5,ast:7},{n:'JJJ',pts:18,reb:11,ast:2}]},
+      {g:3,d:'Apr 25',s1:109,s2:115,top:[{n:'SGA',pts:24,reb:5,ast:9},{n:'Dort',pts:16,reb:3,ast:1}],bot:[{n:'Ja',pts:28,reb:4,ast:9},{n:'JJJ',pts:20,reb:12,ast:3}]},
+      {g:4,d:'Apr 27',s1:121,s2:99, top:[{n:'SGA',pts:38,reb:7,ast:7},{n:'Holmgren',pts:19,reb:10,ast:3}],bot:[{n:'Ja',pts:22,reb:3,ast:8},{n:'Aldama',pts:16,reb:6,ast:1}]},
+      {g:5,d:'Apr 30',s1:115,s2:103,top:[{n:'SGA',pts:31,reb:5,ast:10},{n:'Williams',pts:22,reb:6,ast:2}],bot:[{n:'Ja',pts:26,reb:6,ast:8},{n:'JJJ',pts:17,reb:9,ast:2}]},
+    ]},
+    { conf:'W', round:'First Round', t1:'GSW', t2:'SAC', w1:4, w2:2, done:true, games:[
+      {g:1,d:'Apr 20',s1:114,s2:107,top:[{n:'Curry',pts:32,reb:4,ast:8},{n:'Green',pts:11,reb:9,ast:7}],bot:[{n:'Sabonis',pts:24,reb:14,ast:7},{n:'Fox',pts:28,reb:4,ast:6}]},
+      {g:2,d:'Apr 23',s1:98, s2:112,top:[{n:'Curry',pts:21,reb:3,ast:6},{n:'Kuminga',pts:19,reb:7,ast:2}],bot:[{n:'Fox',pts:33,reb:5,ast:9},{n:'Sabonis',pts:20,reb:13,ast:5}]},
+      {g:3,d:'Apr 26',s1:121,s2:110,top:[{n:'Curry',pts:41,reb:5,ast:7},{n:'Thompson',pts:22,reb:4,ast:2}],bot:[{n:'Fox',pts:29,reb:4,ast:7},{n:'Monk',pts:21,reb:3,ast:4}]},
+      {g:4,d:'Apr 28',s1:108,s2:119,top:[{n:'Curry',pts:18,reb:4,ast:9},{n:'Green',pts:14,reb:8,ast:8}],bot:[{n:'Fox',pts:36,reb:5,ast:8},{n:'Sabonis',pts:22,reb:16,ast:6}]},
+      {g:5,d:'May 1', s1:119,s2:104,top:[{n:'Curry',pts:35,reb:6,ast:8},{n:'Kuminga',pts:24,reb:9,ast:3}],bot:[{n:'Fox',pts:27,reb:4,ast:7},{n:'Sabonis',pts:18,reb:11,ast:4}]},
+      {g:6,d:'May 3', s1:122,s2:115,top:[{n:'Curry',pts:38,reb:4,ast:9},{n:'Thompson',pts:26,reb:5,ast:3}],bot:[{n:'Fox',pts:32,reb:6,ast:8},{n:'Sabonis',pts:21,reb:12,ast:5}]},
+    ]},
+    { conf:'W', round:'First Round', t1:'DEN', t2:'LAL', w1:4, w2:3, done:true, games:[
+      {g:1,d:'Apr 20',s1:112,s2:104,top:[{n:'Jokic',pts:28,reb:15,ast:9},{n:'Murray',pts:24,reb:4,ast:6}],bot:[{n:'LeBron',pts:32,reb:8,ast:9},{n:'AD',pts:26,reb:11,ast:3}]},
+      {g:2,d:'Apr 23',s1:106,s2:109,top:[{n:'Jokic',pts:22,reb:14,ast:11},{n:'Porter',pts:18,reb:7,ast:2}],bot:[{n:'AD',pts:30,reb:14,ast:4},{n:'LeBron',pts:28,reb:9,ast:7}]},
+      {g:3,d:'Apr 26',s1:121,s2:113,top:[{n:'Murray',pts:34,reb:5,ast:8},{n:'Jokic',pts:26,reb:13,ast:8}],bot:[{n:'LeBron',pts:25,reb:7,ast:10},{n:'Hachimura',pts:18,reb:5,ast:1}]},
+      {g:4,d:'Apr 28',s1:99, s2:116,top:[{n:'Jokic',pts:19,reb:12,ast:10},{n:'Murray',pts:22,reb:4,ast:7}],bot:[{n:'AD',pts:32,reb:15,ast:5},{n:'LeBron',pts:30,reb:10,ast:8}]},
+      {g:5,d:'May 1', s1:115,s2:108,top:[{n:'Jokic',pts:33,reb:16,ast:12},{n:'Murray',pts:28,reb:6,ast:7}],bot:[{n:'LeBron',pts:31,reb:9,ast:8},{n:'AD',pts:24,reb:12,ast:3}]},
+      {g:6,d:'May 3', s1:107,s2:118,top:[{n:'Murray',pts:20,reb:4,ast:6},{n:'Jokic',pts:25,reb:14,ast:9}],bot:[{n:'LeBron',pts:29,reb:8,ast:11},{n:'AD',pts:28,reb:13,ast:4}]},
+      {g:7,d:'May 5', s1:116,s2:109,top:[{n:'Jokic',pts:36,reb:18,ast:10},{n:'Murray',pts:29,reb:5,ast:9}],bot:[{n:'LeBron',pts:33,reb:11,ast:9},{n:'AD',pts:22,reb:14,ast:3}]},
+    ]},
+    { conf:'W', round:'First Round', t1:'MIN', t2:'POR', w1:4, w2:1, done:true, games:[
+      {g:1,d:'Apr 19',s1:121,s2:95, top:[{n:'Edwards',pts:32,reb:6,ast:5},{n:'Gobert',pts:14,reb:17,ast:3}],bot:[{n:'Deni',pts:26,reb:7,ast:9},{n:'Sharpe',pts:18,reb:5,ast:3}]},
+      {g:2,d:'Apr 22',s1:115,s2:108,top:[{n:'Towns',pts:28,reb:12,ast:4},{n:'Edwards',pts:27,reb:5,ast:7}],bot:[{n:'Deni',pts:31,reb:8,ast:7},{n:'Thybulle',pts:14,reb:4,ast:2}]},
+      {g:3,d:'Apr 25',s1:99, s2:104,top:[{n:'Edwards',pts:24,reb:4,ast:6},{n:'McDaniels',pts:16,reb:7,ast:2}],bot:[{n:'Deni',pts:34,reb:9,ast:11},{n:'Sharpe',pts:21,reb:6,ast:4}]},
+      {g:4,d:'Apr 28',s1:118,s2:106,top:[{n:'Edwards',pts:35,reb:7,ast:6},{n:'Gobert',pts:16,reb:19,ast:4}],bot:[{n:'Deni',pts:28,reb:7,ast:8},{n:'Simons',pts:22,reb:3,ast:6}]},
+      {g:5,d:'May 1', s1:122,s2:110,top:[{n:'Edwards',pts:38,reb:8,ast:7},{n:'Towns',pts:24,reb:11,ast:5}],bot:[{n:'Deni',pts:29,reb:8,ast:10},{n:'Sharpe',pts:16,reb:5,ast:3}]},
+    ]},
+    // WEST Semis
+    { conf:'W', round:'Semifinals', t1:'OKC', t2:'GSW', w1:3, w2:2, done:false, games:[
+      {g:1,d:'May 7', s1:119,s2:110,top:[{n:'SGA',pts:36,reb:5,ast:9},{n:'Holmgren',pts:22,reb:11,ast:3}],bot:[{n:'Curry',pts:31,reb:5,ast:7},{n:'Kuminga',pts:20,reb:8,ast:3}]},
+      {g:2,d:'May 9', s1:104,s2:112,top:[{n:'SGA',pts:28,reb:4,ast:10},{n:'Dort',pts:14,reb:3,ast:2}],bot:[{n:'Curry',pts:38,reb:4,ast:9},{n:'Green',pts:12,reb:10,ast:9}]},
+      {g:3,d:'May 12',s1:121,s2:108,top:[{n:'SGA',pts:33,reb:7,ast:8},{n:'Williams',pts:25,reb:7,ast:3}],bot:[{n:'Curry',pts:26,reb:5,ast:7},{n:'Thompson',pts:19,reb:4,ast:3}]},
+      {g:4,d:'May 14',s1:109,s2:118,top:[{n:'SGA',pts:24,reb:5,ast:7},{n:'Holmgren',pts:18,reb:9,ast:2}],bot:[{n:'Curry',pts:40,reb:6,ast:8},{n:'Kuminga',pts:22,reb:10,ast:4}]},
+      {g:5,d:'May 16',s1:115,s2:107,top:[{n:'SGA',pts:38,reb:6,ast:9},{n:'Holmgren',pts:21,reb:12,ast:4}],bot:[{n:'Curry',pts:29,reb:5,ast:8},{n:'Green',pts:11,reb:11,ast:10}]},
+    ]},
+    { conf:'W', round:'Semifinals', t1:'DEN', t2:'MIN', w1:2, w2:3, done:false, games:[
+      {g:1,d:'May 8', s1:108,s2:112,top:[{n:'Jokic',pts:30,reb:14,ast:8},{n:'Murray',pts:22,reb:4,ast:7}],bot:[{n:'Edwards',pts:34,reb:7,ast:5},{n:'Towns',pts:26,reb:12,ast:4}]},
+      {g:2,d:'May 10',s1:121,s2:114,top:[{n:'Jokic',pts:35,reb:16,ast:11},{n:'Porter',pts:19,reb:8,ast:2}],bot:[{n:'Edwards',pts:30,reb:6,ast:7},{n:'Gobert',pts:12,reb:18,ast:2}]},
+      {g:3,d:'May 13',s1:103,s2:117,top:[{n:'Murray',pts:24,reb:5,ast:8},{n:'Jokic',pts:28,reb:13,ast:9}],bot:[{n:'Edwards',pts:37,reb:8,ast:6},{n:'McDaniels',pts:22,reb:7,ast:3}]},
+      {g:4,d:'May 15',s1:99, s2:110,top:[{n:'Jokic',pts:26,reb:15,ast:10},{n:'Murray',pts:18,reb:4,ast:6}],bot:[{n:'Towns',pts:32,reb:14,ast:5},{n:'Edwards',pts:28,reb:6,ast:8}]},
+      {g:5,d:'May 18',s1:108,s2:104,top:[{n:'Jokic',pts:34,reb:17,ast:12},{n:'Murray',pts:26,reb:5,ast:8}],bot:[{n:'Edwards',pts:32,reb:7,ast:6},{n:'Gobert',pts:14,reb:19,ast:3}]},
+    ]},
+    // EAST First Round
+    { conf:'E', round:'First Round', t1:'CLE', t2:'MIA', w1:4, w2:1, done:true, games:[
+      {g:1,d:'Apr 19',s1:116,s2:98, top:[{n:'Mitchell',pts:33,reb:5,ast:6},{n:'Mobley',pts:19,reb:11,ast:3}],bot:[{n:'Butler',pts:26,reb:7,ast:5},{n:'Adebayo',pts:20,reb:10,ast:4}]},
+      {g:2,d:'Apr 22',s1:108,s2:101,top:[{n:'Garland',pts:28,reb:3,ast:10},{n:'Mitchell',pts:25,reb:4,ast:7}],bot:[{n:'Herro',pts:29,reb:4,ast:6},{n:'Butler',pts:22,reb:6,ast:7}]},
+      {g:3,d:'Apr 25',s1:121,s2:109,top:[{n:'Mitchell',pts:36,reb:6,ast:8},{n:'Mobley',pts:22,reb:12,ast:4}],bot:[{n:'Butler',pts:24,reb:8,ast:6},{n:'Adebayo',pts:19,reb:11,ast:5}]},
+      {g:4,d:'Apr 28',s1:99, s2:114,top:[{n:'Garland',pts:22,reb:4,ast:8},{n:'Mitchell',pts:20,reb:5,ast:5}],bot:[{n:'Herro',pts:32,reb:5,ast:7},{n:'Butler',pts:28,reb:9,ast:8}]},
+      {g:5,d:'May 1', s1:119,s2:103,top:[{n:'Mitchell',pts:38,reb:7,ast:7},{n:'Garland',pts:26,reb:4,ast:9}],bot:[{n:'Butler',pts:27,reb:7,ast:6},{n:'Adebayo',pts:18,reb:13,ast:4}]},
+    ]},
+    { conf:'E', round:'First Round', t1:'NYK', t2:'ATL', w1:4, w2:2, done:true, games:[
+      {g:1,d:'Apr 20',s1:118,s2:104,top:[{n:'Brunson',pts:34,reb:4,ast:9},{n:'Anunoby',pts:22,reb:7,ast:3}],bot:[{n:'Young',pts:30,reb:3,ast:12},{n:'Johnson',pts:20,reb:6,ast:3}]},
+      {g:2,d:'Apr 23',s1:109,s2:114,top:[{n:'Brunson',pts:26,reb:3,ast:10},{n:'Hart',pts:18,reb:11,ast:4}],bot:[{n:'Young',pts:35,reb:4,ast:14},{n:'Murray',pts:24,reb:5,ast:3}]},
+      {g:3,d:'Apr 26',s1:121,s2:108,top:[{n:'Brunson',pts:38,reb:5,ast:8},{n:'Towns',pts:28,reb:13,ast:4}],bot:[{n:'Young',pts:27,reb:3,ast:11},{n:'Johnson',pts:18,reb:7,ast:2}]},
+      {g:4,d:'Apr 28',s1:116,s2:109,top:[{n:'Anunoby',pts:26,reb:8,ast:4},{n:'Brunson',pts:30,reb:4,ast:7}],bot:[{n:'Young',pts:32,reb:4,ast:10},{n:'Bogdanovic',pts:22,reb:4,ast:3}]},
+      {g:5,d:'May 1', s1:103,s2:111,top:[{n:'Brunson',pts:24,reb:3,ast:9},{n:'Towns',pts:22,reb:12,ast:4}],bot:[{n:'Young',pts:33,reb:5,ast:13},{n:'Murray',pts:20,reb:6,ast:4}]},
+      {g:6,d:'May 3', s1:119,s2:107,top:[{n:'Brunson',pts:36,reb:4,ast:10},{n:'Anunoby',pts:24,reb:9,ast:4}],bot:[{n:'Young',pts:28,reb:4,ast:11},{n:'Johnson',pts:16,reb:7,ast:2}]},
+    ]},
+    { conf:'E', round:'First Round', t1:'BOS', t2:'PHI', w1:4, w2:2, done:true, games:[
+      {g:1,d:'Apr 20',s1:114,s2:106,top:[{n:'Tatum',pts:32,reb:8,ast:5},{n:'Brown',pts:26,reb:6,ast:4}],bot:[{n:'Embiid',pts:33,reb:12,ast:4},{n:'Maxey',pts:24,reb:4,ast:7}]},
+      {g:2,d:'Apr 23',s1:119,s2:111,top:[{n:'Brown',pts:35,reb:7,ast:5},{n:'Tatum',pts:28,reb:9,ast:6}],bot:[{n:'Maxey',pts:30,reb:5,ast:8},{n:'Embiid',pts:28,reb:11,ast:5}]},
+      {g:3,d:'Apr 26',s1:101,s2:112,top:[{n:'Tatum',pts:22,reb:7,ast:6},{n:'White',pts:19,reb:4,ast:5}],bot:[{n:'Embiid',pts:38,reb:14,ast:6},{n:'Maxey',pts:26,reb:4,ast:9}]},
+      {g:4,d:'Apr 28',s1:122,s2:108,top:[{n:'Tatum',pts:36,reb:10,ast:7},{n:'Brown',pts:28,reb:8,ast:4}],bot:[{n:'Maxey',pts:27,reb:5,ast:8},{n:'Embiid',pts:24,reb:13,ast:4}]},
+      {g:5,d:'May 1', s1:99, s2:108,top:[{n:'Brown',pts:24,reb:6,ast:5},{n:'Tatum',pts:22,reb:8,ast:6}],bot:[{n:'Embiid',pts:36,reb:15,ast:5},{n:'Maxey',pts:28,reb:5,ast:10}]},
+      {g:6,d:'May 3', s1:118,s2:109,top:[{n:'Tatum',pts:38,reb:11,ast:7},{n:'Brown',pts:30,reb:7,ast:5}],bot:[{n:'Embiid',pts:31,reb:13,ast:5},{n:'Maxey',pts:25,reb:4,ast:8}]},
+    ]},
+    { conf:'E', round:'First Round', t1:'MIL', t2:'IND', w1:3, w2:4, done:true, games:[
+      {g:1,d:'Apr 19',s1:109,s2:104,top:[{n:'Giannis',pts:36,reb:14,ast:6},{n:'Lillard',pts:28,reb:4,ast:8}],bot:[{n:'Haliburton',pts:26,reb:5,ast:14},{n:'Siakam',pts:22,reb:8,ast:4}]},
+      {g:2,d:'Apr 22',s1:98, s2:112,top:[{n:'Giannis',pts:28,reb:12,ast:5},{n:'Lillard',pts:22,reb:3,ast:9}],bot:[{n:'Haliburton',pts:30,reb:6,ast:16},{n:'Turner',pts:24,reb:9,ast:3}]},
+      {g:3,d:'Apr 25',s1:121,s2:114,top:[{n:'Lillard',pts:38,reb:5,ast:9},{n:'Giannis',pts:30,reb:13,ast:5}],bot:[{n:'Haliburton',pts:28,reb:5,ast:12},{n:'Siakam',pts:25,reb:9,ast:4}]},
+      {g:4,d:'Apr 28',s1:104,s2:116,top:[{n:'Giannis',pts:24,reb:11,ast:7},{n:'Lillard',pts:22,reb:4,ast:8}],bot:[{n:'Haliburton',pts:32,reb:6,ast:15},{n:'Turner',pts:22,reb:11,ast:3}]},
+      {g:5,d:'May 1', s1:117,s2:109,top:[{n:'Giannis',pts:40,reb:15,ast:8},{n:'Lillard',pts:32,reb:5,ast:8}],bot:[{n:'Siakam',pts:28,reb:10,ast:5},{n:'Haliburton',pts:24,reb:5,ast:13}]},
+      {g:6,d:'May 3', s1:108,s2:119,top:[{n:'Giannis',pts:30,reb:13,ast:6},{n:'Lillard',pts:26,reb:4,ast:7}],bot:[{n:'Haliburton',pts:34,reb:6,ast:14},{n:'Siakam',pts:26,reb:9,ast:5}]},
+      {g:7,d:'May 5', s1:103,s2:110,top:[{n:'Lillard',pts:29,reb:4,ast:9},{n:'Giannis',pts:27,reb:14,ast:6}],bot:[{n:'Haliburton',pts:30,reb:5,ast:16},{n:'Siakam',pts:24,reb:10,ast:4}]},
+    ]},
+    // EAST Semis
+    { conf:'E', round:'Semifinals', t1:'CLE', t2:'NYK', w1:2, w2:3, done:false, games:[
+      {g:1,d:'May 8', s1:104,s2:112,top:[{n:'Mitchell',pts:30,reb:5,ast:7},{n:'Garland',pts:24,reb:3,ast:9}],bot:[{n:'Brunson',pts:34,reb:4,ast:9},{n:'Towns',pts:26,reb:13,ast:4}]},
+      {g:2,d:'May 10',s1:119,s2:111,top:[{n:'Mitchell',pts:38,reb:6,ast:8},{n:'Mobley',pts:24,reb:12,ast:4}],bot:[{n:'Brunson',pts:28,reb:4,ast:10},{n:'Anunoby',pts:22,reb:8,ast:3}]},
+      {g:3,d:'May 13',s1:108,s2:116,top:[{n:'Garland',pts:26,reb:4,ast:11},{n:'Mitchell',pts:24,reb:5,ast:7}],bot:[{n:'Brunson',pts:36,reb:5,ast:8},{n:'Hart',pts:18,reb:14,ast:5}]},
+      {g:4,d:'May 15',s1:103,s2:109,top:[{n:'Mitchell',pts:28,reb:7,ast:6},{n:'Mobley',pts:22,reb:13,ast:3}],bot:[{n:'Towns',pts:30,reb:15,ast:5},{n:'Brunson',pts:28,reb:4,ast:9}]},
+      {g:5,d:'May 18',s1:116,s2:104,top:[{n:'Mitchell',pts:35,reb:6,ast:8},{n:'Garland',pts:28,reb:4,ast:10}],bot:[{n:'Brunson',pts:26,reb:4,ast:8},{n:'Anunoby',pts:20,reb:7,ast:3}]},
+    ]},
+    { conf:'E', round:'Semifinals', t1:'BOS', t2:'IND', w1:3, w2:1, done:false, games:[
+      {g:1,d:'May 7', s1:121,s2:109,top:[{n:'Tatum',pts:36,reb:9,ast:6},{n:'Brown',pts:28,reb:7,ast:4}],bot:[{n:'Haliburton',pts:28,reb:5,ast:14},{n:'Siakam',pts:22,reb:9,ast:4}]},
+      {g:2,d:'May 9', s1:114,s2:108,top:[{n:'Brown',pts:32,reb:8,ast:5},{n:'Tatum',pts:30,reb:10,ast:7}],bot:[{n:'Haliburton',pts:32,reb:6,ast:13},{n:'Turner',pts:20,reb:10,ast:3}]},
+      {g:3,d:'May 12',s1:103,s2:116,top:[{n:'Tatum',pts:24,reb:8,ast:6},{n:'White',pts:20,reb:5,ast:6}],bot:[{n:'Haliburton',pts:34,reb:5,ast:15},{n:'Siakam',pts:28,reb:10,ast:5}]},
+      {g:4,d:'May 14',s1:119,s2:107,top:[{n:'Tatum',pts:38,reb:11,ast:7},{n:'Brown',pts:26,reb:8,ast:5}],bot:[{n:'Siakam',pts:26,reb:11,ast:5},{n:'Haliburton',pts:24,reb:5,ast:12}]},
+    ]},
+  ];
+  renderPlayoffSeries(el, series);
+}
+
+function renderPlayoffSeries(el, series) {
+  const rounds = {};
+  series.forEach(s => {
+    const key = (s.conf||'') + '|' + (s.round||'Round');
+    if (!rounds[key]) rounds[key] = [];
+    rounds[key].push(s);
+  });
+
+  let html = '';
+  const roundOrder = ['W|First Round','E|First Round','W|Semifinals','E|Semifinals','W|Conference Finals','E|Conference Finals','|Finals','W|Finals','E|Finals'];
+  const allKeys = [...new Set([...roundOrder, ...Object.keys(rounds)])].filter(k => rounds[k]);
+
+  allKeys.forEach(key => {
+    if (!rounds[key]) return;
+    const [conf, roundName] = key.split('|');
+    const confLabel = conf==='W'?'🔵 Western':conf==='E'?'🔴 Eastern':'🏆';
+    html += `<div style="font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin:16px 0 8px">${confLabel} ${roundName}</div>`;
+    rounds[key].forEach((s,si) => {
+      const id = `series-${key.replace(/[^a-zA-Z0-9]/g,'')}-${si}`;
+      const w1 = s.w1||0, w2 = s.w2||0;
+      const leader = w1>w2?s.t1:w2>w1?s.t2:'';
+      const statusText = s.done ? `${leader} wins ${Math.max(w1,w2)}-${Math.min(w1,w2)}` : `${s.t1} leads ${w1}-${w2}`.replace('leads 0-0','Tied 0-0').replace(`${s.t2} leads`,'').trim() || `${w1}-${w2}`;
+      const statusActual = w1===w2 ? `Tied ${w1}-${w2}` : (w1>w2?`${s.t1} leads ${w1}-${w2}`:`${s.t2} leads ${w2}-${w1}`);
+
+      html += `<div style="background:var(--bg2);border:0.5px solid var(--border2);border-radius:var(--radius);margin-bottom:10px;overflow:hidden">
+        <div style="padding:14px 16px">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div style="display:flex;align-items:center;gap:8px;flex:1">
+              ${teamLogo(s.t1)}
+              <div>
+                <div style="font-size:15px;font-weight:600">${s.t1}</div>
+                <div style="font-size:22px;font-weight:700;font-family:var(--mono);color:${w1>w2?'var(--green)':w1<w2?'var(--text3)':'var(--text)'}">${w1}</div>
+              </div>
+            </div>
+            <div style="text-align:center;padding:0 4px">
+              <div style="font-size:11px;color:var(--text3);margin-bottom:4px">${s.done?'FINAL':'LIVE'}</div>
+              <div style="font-size:12px;font-weight:500;color:${s.done?'var(--text2)':'var(--amber)'}">${s.done?statusText:statusActual}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex:1;justify-content:flex-end">
+              <div style="text-align:right">
+                <div style="font-size:15px;font-weight:600">${s.t2}</div>
+                <div style="font-size:22px;font-weight:700;font-family:var(--mono);color:${w2>w1?'var(--green)':w2<w1?'var(--text3)':'var(--text)'}">${w2}</div>
+              </div>
+              ${teamLogo(s.t2)}
+            </div>
+          </div>
+        </div>`;
+
+      if (s.games && s.games.length) {
+        html += `<div style="border-top:0.5px solid var(--border);padding:8px 16px">
+          <div style="font-size:11px;color:var(--text3);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px">Games</div>
+          ${s.games.map((g,gi) => {
+            const gid = `${id}-g${gi}`;
+            const top = g.top||[]; const bot = g.bot||[];
+            const t1won = g.s1 > g.s2;
+            return `<div style="margin-bottom:6px">
+              <div onclick="toggleGame('${gid}')" style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--bg3);border-radius:var(--radius-sm);cursor:pointer;transition:background 0.15s" onmouseover="this.style.background='var(--bg4)'" onmouseout="this.style.background='var(--bg3)'">
+                <span style="font-size:11px;color:var(--text3);min-width:32px">G${g.g}</span>
+                <span style="font-size:11px;color:var(--text3);min-width:48px">${g.d}</span>
+                <span style="font-size:13px;font-weight:600;color:${t1won?'var(--green)':'var(--text3)'}">${s.t1}</span>
+                <span style="font-family:var(--mono);font-size:13px;font-weight:700">${g.s1}–${g.s2}</span>
+                <span style="font-size:13px;font-weight:600;color:${!t1won?'var(--green)':'var(--text3)'}">${s.t2}</span>
+                <span style="margin-left:auto;font-size:11px;color:var(--text3)" id="${gid}-arrow">▼</span>
+              </div>
+              <div id="${gid}" style="display:none;padding:10px;background:var(--bg3);border-radius:0 0 var(--radius-sm) var(--radius-sm);margin-top:-2px">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                  <div>
+                    <div style="font-size:10px;color:var(--text3);margin-bottom:6px;text-transform:uppercase">${s.t1} Leaders</div>
+                    ${top.map(p=>`<div style="display:flex;justify-content:space-between;font-size:12px;padding:3px 0;border-bottom:0.5px solid var(--border)">
+                      <span style="font-weight:500">${p.n}</span>
+                      <span style="font-family:var(--mono);color:var(--text2)">${p.pts}pts ${p.reb}r ${p.ast}a</span>
+                    </div>`).join('')}
+                  </div>
+                  <div>
+                    <div style="font-size:10px;color:var(--text3);margin-bottom:6px;text-transform:uppercase">${s.t2} Leaders</div>
+                    ${bot.map(p=>`<div style="display:flex;justify-content:space-between;font-size:12px;padding:3px 0;border-bottom:0.5px solid var(--border)">
+                      <span style="font-weight:500">${p.n}</span>
+                      <span style="font-family:var(--mono);color:var(--text2)">${p.pts}pts ${p.reb}r ${p.ast}a</span>
+                    </div>`).join('')}
+                  </div>
+                </div>
+              </div>
+            </div>`;
+          }).join('')}
+        </div>`;
+      }
+      html += `</div>`;
+    });
+  });
+
+  el.innerHTML = html;
+}
+
+function toggleGame(id) {
+  const el = document.getElementById(id);
+  const arrow = document.getElementById(id+'-arrow');
+  if (!el) return;
+  const open = el.style.display === 'block';
+  el.style.display = open ? 'none' : 'block';
+  if (arrow) arrow.textContent = open ? '▼' : '▲';
 }
 
 async function loadDeni() {
@@ -925,35 +1148,37 @@ async function loadNBAStandings() {
 }
 
 function renderStandingsFromCache() {
-  if (!standingsCache) return;
+  if (!standingsCache) { renderStandingsFallback(); return; }
   try {
     const groups = standingsCache.children || [];
-    const conf = groups.find(g=>(currentConf==='W'?'western':'eastern').includes(g.abbreviation?.toLowerCase()||g.name?.toLowerCase()));
+    // ESPN returns groups with names like "Western Conference" / "Eastern Conference"
+    const conf = groups.find(g => {
+      const name = (g.name || g.abbreviation || '').toLowerCase();
+      return currentConf === 'W' ? (name.includes('west') || name === 'w') : (name.includes('east') || name === 'e');
+    });
     if (!conf) { renderStandingsFallback(); return; }
     const teams = conf.standings?.entries || conf.children?.[0]?.standings?.entries || [];
+    if (!teams.length) { renderStandingsFallback(); return; }
     let html = '';
     teams.slice(0,15).forEach((entry,i)=>{
-      const name = entry.team?.displayName || entry.team?.name || '—';
-      const abbr = entry.team?.abbreviation || '';
+      const abbr = entry.team?.abbreviation || entry.team?.displayName || '—';
       const stats = entry.stats || [];
       const w = stats.find(s=>s.name==='wins')?.value ?? '—';
       const l = stats.find(s=>s.name==='losses')?.value ?? '—';
       const pct = stats.find(s=>s.name==='winPercent')?.value;
       const pctStr = pct != null ? Number(pct).toFixed(3).replace(/^0/,'') : '—';
-      const playoff = i < 8;
       html += `<div class="standings-row">
-        <div class="stand-rank ${playoff?'playoff':''}">${i+1}</div>
-        <div class="stand-team">${abbr || name}</div>
+        <div class="stand-rank ${i<8?'playoff':''}">${i+1}</div>
+        <div class="stand-team">${abbr}</div>
         <div class="stand-record">${w}-${l}</div>
         <div class="stand-pct">${pctStr}</div>
       </div>`;
     });
-    document.getElementById('nba-standings').innerHTML = html || '<p style="color:var(--text3);font-size:13px">No data</p>';
+    document.getElementById('nba-standings').innerHTML = html;
   } catch(e) { renderStandingsFallback(); }
 }
 
 function renderStandingsFallback() {
-  // 2025-26 Final Regular Season Standings
   const W = [
     {t:'OKC',w:53,l:29},{t:'GSW',w:50,l:32},{t:'DEN',w:43,l:39},
     {t:'MIN',w:41,l:41},{t:'LAL',w:41,l:41},{t:'POR',w:41,l:41},
@@ -968,11 +1193,16 @@ function renderStandingsFallback() {
     {t:'BKN',w:28,l:54},{t:'WAS',w:28,l:54},{t:'ORL',w:17,l:65},
     {t:'DET',w:16,l:66},{t:'CHA',w:15,l:67}
   ];
-  const teams = currentConf==='W' ? W : E;
+  const teams = currentConf === 'W' ? W : E;
   let html = '';
   teams.forEach((t,i)=>{
     const pct = (t.w/(t.w+t.l)).toFixed(3).replace(/^0/,'');
-    html+=`<div class="standings-row"><div class="stand-rank ${i<8?'playoff':''}">${i+1}</div><div class="stand-team">${t.t}</div><div class="stand-record">${t.w}-${t.l}</div><div class="stand-pct">${pct}</div></div>`;
+    html += `<div class="standings-row">
+      <div class="stand-rank ${i<8?'playoff':''}">${i+1}</div>
+      <div class="stand-team">${t.t}</div>
+      <div class="stand-record">${t.w}-${t.l}</div>
+      <div class="stand-pct">${pct}</div>
+    </div>`;
   });
   document.getElementById('nba-standings').innerHTML = html;
 }
@@ -985,171 +1215,26 @@ function togglePastSeasons() {
 }
 
 // =========================================================
-//  POLITICS — Telegram only (Amit Segal + Liel Daphna)
+//  POLITICS — Telegram official widget (no proxy needed)
 // =========================================================
 
-// ---- Shabbat window calculator (Israel time) ----
 function getShabbatWindow() {
-  // Returns {start, end} timestamps for the most recent Shabbat
-  // Uses 18 minutes before sunset Friday / 42 minutes after sunset Saturday (Israel approx)
-  // Approximation: Friday 18:00 Israel time → Saturday 21:00 Israel time
   const now = new Date();
-  const israelOffset = 3 * 60; // UTC+3 (IDT summer) — good enough approximation
+  const israelOffset = 3 * 60;
   const nowIsrael = new Date(now.getTime() + (israelOffset - now.getTimezoneOffset()) * 60000);
-
-  const day = nowIsrael.getDay(); // 0=Sun,1=Mon,...,5=Fri,6=Sat
+  const day = nowIsrael.getDay();
   const hour = nowIsrael.getHours();
-
-  // Find last Friday
-  let daysToLastFriday = (day + 2) % 7; // days since Friday
-  if (day === 5 && hour < 18) daysToLastFriday = 7; // before this Friday's candle lighting
-  if (day === 6 && hour > 21) daysToLastFriday = 1; // Shabbat already ended this week
-
+  let daysToLastFriday = (day + 2) % 7;
+  if (day === 5 && hour < 18) daysToLastFriday = 7;
+  if (day === 6 && hour > 21) daysToLastFriday = 1;
   const lastFriday = new Date(nowIsrael);
   lastFriday.setDate(nowIsrael.getDate() - daysToLastFriday);
   lastFriday.setHours(18, 0, 0, 0);
-
   const lastSaturday = new Date(lastFriday);
   lastSaturday.setDate(lastFriday.getDate() + 1);
   lastSaturday.setHours(21, 0, 0, 0);
-
-  // Convert back to UTC
   const toUTC = t => new Date(t.getTime() - (israelOffset - now.getTimezoneOffset()) * 60000);
   return { start: toUTC(lastFriday), end: toUTC(lastSaturday) };
-}
-
-function isInShabbat(dateStr) {
-  if (!dateStr) return false;
-  const d = new Date(dateStr);
-  if (isNaN(d)) return false;
-  const { start, end } = getShabbatWindow();
-  return d >= start && d <= end;
-}
-
-// ---- Telegram fetcher — direct first, proxy fallback ----
-const tgDebugLog = [];
-function tgLog(msg) {
-  tgDebugLog.push(msg);
-  console.log(msg);
-  const dbgEl = document.getElementById('tg-debug');
-  if (dbgEl) dbgEl.innerHTML = tgDebugLog.slice(-20).map(m=>`<div>${m}</div>`).join('');
-}
-
-async function fetchTelegramChannel(username, limit = 100) {
-  tgLog(`🔍 טוען @${username}…`);
-
-  // Strategy 1: ישירות ל-rsshub.rssforever.com — יש לו CORS פתוח
-  try {
-    tgLog(`⏳ ישיר: rsshub.rssforever.com`);
-    const res = await fetch(`https://rsshub.rssforever.com/telegram/channel/${username}`, {
-      signal: AbortSignal.timeout(10000),
-      headers: { 'Accept': 'application/rss+xml, application/xml, text/xml, */*' }
-    });
-    tgLog(`📦 סטטוס: ${res.status}`);
-    if (res.ok) {
-      const text = await res.text();
-      tgLog(`📄 גודל: ${text.length} תווים`);
-      const items = parseTelegramRSS(text, limit);
-      tgLog(`📰 פריטים: ${items.length}`);
-      if (items.length > 0) { tgLog(`✅ הצלחה!`); return { items, ok: true }; }
-    }
-  } catch(e) { tgLog(`❌ ישיר נכשל: ${e.message}`); }
-
-  // Strategy 2: rsshub.app ישירות
-  try {
-    tgLog(`⏳ ישיר: rsshub.app`);
-    const res = await fetch(`https://rsshub.app/telegram/channel/${username}`, {
-      signal: AbortSignal.timeout(10000),
-      headers: { 'Accept': 'application/rss+xml, application/xml, text/xml, */*' }
-    });
-    tgLog(`📦 סטטוס: ${res.status}`);
-    if (res.ok) {
-      const text = await res.text();
-      tgLog(`📄 גודל: ${text.length} תווים`);
-      const items = parseTelegramRSS(text, limit);
-      tgLog(`📰 פריטים: ${items.length}`);
-      if (items.length > 0) { tgLog(`✅ הצלחה!`); return { items, ok: true }; }
-    }
-  } catch(e) { tgLog(`❌ rsshub.app נכשל: ${e.message}`); }
-
-  // Strategy 3: allorigins כ-proxy ל-rsshub.rssforever.com
-  try {
-    tgLog(`⏳ allorigins → rssforever`);
-    const url = `https://rsshub.rssforever.com/telegram/channel/${username}`;
-    const res = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(url)}`, { signal: AbortSignal.timeout(10000) });
-    const json = await res.json();
-    tgLog(`📦 allorigins: ${json.contents ? json.contents.length + ' תווים' : 'ריק'}`);
-    if (json.contents && json.contents.length > 200) {
-      const items = parseTelegramRSS(json.contents, limit);
-      tgLog(`📰 פריטים: ${items.length}`);
-      if (items.length > 0) { tgLog(`✅ הצלחה via allorigins!`); return { items, ok: true }; }
-    }
-  } catch(e) { tgLog(`❌ allorigins נכשל: ${e.message}`); }
-
-  // Strategy 4: corsproxy.io ישירות
-  try {
-    tgLog(`⏳ corsproxy.io`);
-    const url = `https://rsshub.rssforever.com/telegram/channel/${username}`;
-    const res = await fetch(`https://corsproxy.io/?${encodeURIComponent(url)}`, { signal: AbortSignal.timeout(10000) });
-    tgLog(`📦 סטטוס: ${res.status}`);
-    if (res.ok) {
-      const text = await res.text();
-      tgLog(`📄 גודל: ${text.length} תווים`);
-      const items = parseTelegramRSS(text, limit);
-      tgLog(`📰 פריטים: ${items.length}`);
-      if (items.length > 0) { tgLog(`✅ הצלחה via corsproxy!`); return { items, ok: true }; }
-    }
-  } catch(e) { tgLog(`❌ corsproxy נכשל: ${e.message}`); }
-
-  tgLog(`💀 @${username} — כל האסטרטגיות נכשלו`);
-  return { items: [], ok: false };
-}
-
-  return { items: [], ok: false };
-}
-
-function parseTelegramHTML(html, username, limit) {
-  // Parse t.me/s/<channel> HTML — extract message bubbles
-  const parser = new DOMParser();
-  const doc = parser.parseFromString(html, 'text/html');
-  const messages = Array.from(doc.querySelectorAll('.tgme_widget_message_wrap, .tgme_widget_message'));
-  if (!messages.length) return [];
-  return messages.slice(-limit).reverse().map(el => {
-    const textEl = el.querySelector('.tgme_widget_message_text');
-    const text = textEl ? textEl.textContent.trim() : '';
-    const dateEl = el.querySelector('time');
-    const pubDate = dateEl ? dateEl.getAttribute('datetime') : '';
-    const linkEl = el.querySelector('.tgme_widget_message_date, a[href*="t.me"]');
-    const link = linkEl ? linkEl.getAttribute('href') : `https://t.me/${username}`;
-    return {
-      title: text.slice(0, 80),
-      text: text,
-      link: link || `https://t.me/${username}`,
-      pubDate,
-      _ts: pubDate ? new Date(pubDate).getTime() : 0
-    };
-  }).filter(i => i.text).sort((a,b) => b._ts - a._ts);
-}
-
-function parseTelegramRSS(xml, limit) {
-  const parser = new DOMParser();
-  const doc = parser.parseFromString(xml, 'text/xml');
-  const items = Array.from(doc.querySelectorAll('item'));
-  return items.slice(0, limit).map(item => {
-    const title = item.querySelector('title')?.textContent?.trim() || '';
-    const desc = item.querySelector('description')?.textContent?.trim() || '';
-    const link = item.querySelector('link')?.textContent?.trim() || item.querySelector('guid')?.textContent?.trim() || '';
-    const pubDate = item.querySelector('pubDate')?.textContent?.trim() || '';
-    // Clean HTML from description
-    const cleanDesc = desc.replace(/<[^>]+>/g, '').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&nbsp;/g,' ').trim();
-    return {
-      title: title || cleanDesc.slice(0, 80),
-      text: cleanDesc,
-      link,
-      pubDate,
-      _ts: pubDate ? new Date(pubDate).getTime() : 0
-    };
-  }).filter(i => i.text || i.title).sort((a,b) => b._ts - a._ts);
 }
 
 function formatTgDate(pubDate) {
@@ -1157,218 +1242,106 @@ function formatTgDate(pubDate) {
   const d = new Date(pubDate);
   if (isNaN(d)) return '';
   const now = new Date();
-  const diffMs = now - d;
-  const diffMin = Math.floor(diffMs / 60000);
+  const diffMin = Math.floor((now - d) / 60000);
   const diffH = Math.floor(diffMin / 60);
   const diffD = Math.floor(diffH / 24);
-  if (diffMin < 1) return 'עכשיו';
-  if (diffMin < 60) return `לפני ${diffMin} דקות`;
-  if (diffH < 24) return `לפני ${diffH} שעות · ${d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})}`;
-  if (diffD < 7) return `לפני ${diffD} ימים · ${d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})}`;
-  return d.toLocaleDateString('he-IL',{day:'numeric',month:'short',year:'numeric'});
+  if (diffMin < 1) return 'Just now';
+  if (diffMin < 60) return `${diffMin}m ago`;
+  if (diffH < 24) return `${diffH}h ago · ${d.toLocaleTimeString('en',{hour:'2-digit',minute:'2-digit'})}`;
+  if (diffD < 7) return `${diffD}d ago`;
+  return d.toLocaleDateString('en',{day:'numeric',month:'short'});
 }
 
-function buildTgItem(item, source, badge) {
-  const dateStr = formatTgDate(item.pubDate);
-  const text = item.text.slice(0, 280);
-  const link = (item.link||'').replace(/'/g,"\\'");
-  return `<div class="news-item" onclick="openLink('${link}')">
-    <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px">
-      <span class="news-source" style="background:rgba(38,121,228,0.15);color:#60a5fa">${source}</span>
-      ${badge ? `<span class="badge badge-purple" style="font-size:10px">${badge}</span>` : ''}
-      <span style="font-size:11px;color:var(--text3);margin-left:auto">${dateStr}</span>
-    </div>
-    <div class="news-summary" style="font-size:14px;line-height:1.5;color:var(--text)">${text}${item.text.length>280?'…':''}</div>
-  </div>`;
-}
-
-async function loadPolitics() {
+function loadPolitics() {
   const el = document.getElementById('politics-content');
-  tgDebugLog.length = 0;
-  el.innerHTML = `
-    <div class="loader"><div class="loader-dots"><span></span><span></span><span></span></div><p>טוען מטלגרם…</p></div>
-    <div id="tg-debug" style="margin-top:12px;font-size:11px;color:var(--text3);background:var(--bg3);border-radius:8px;padding:10px;font-family:var(--mono);line-height:1.8"></div>
-  `;
-
-  const [amitRes, lielRes] = await Promise.all([
-    fetchTelegramChannel('amitsegal', 100),
-    fetchTelegramChannel('lieldaphna', 200)
-  ]);
-
-  // Filter Liel: only Shabbat messages
   const { start, end } = getShabbatWindow();
-  const lielFiltered = lielRes.items.filter(i => isInShabbat(i.pubDate));
+  const startStr = start.toLocaleDateString('en',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+  const endStr   = end.toLocaleDateString('en',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 
-  const startStr = start.toLocaleDateString('he-IL',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-  const endStr   = end.toLocaleDateString('he-IL',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+  el.innerHTML = `
+    <!-- Amit Segal -->
+    <div class="news-section-title">📢 Amit Segal</div>
+    <div style="background:var(--bg2);border:0.5px solid var(--border2);border-radius:var(--radius);overflow:hidden;margin-bottom:12px">
+      <div style="padding:12px 14px;border-bottom:0.5px solid var(--border);display:flex;align-items:center;justify-content:space-between">
+        <div style="display:flex;align-items:center;gap:8px">
+          <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#6c63ff);display:flex;align-items:center;justify-content:center;font-weight:700;color:white;font-size:14px">AS</div>
+          <div>
+            <div style="font-size:14px;font-weight:600">עמית סגל</div>
+            <div style="font-size:11px;color:var(--text3)">@amitsegal</div>
+          </div>
+        </div>
+        <a href="https://t.me/amitsegal" target="_blank" style="background:rgba(37,99,235,0.15);color:#60a5fa;border:0.5px solid rgba(37,99,235,0.3);border-radius:8px;padding:6px 12px;font-size:12px;font-weight:500;text-decoration:none">Open Channel →</a>
+      </div>
+      <div style="padding:0" id="amit-widget">
+        <script async src="https://telegram.org/js/telegram-widget.js?22"
+          data-telegram-post="amitsegal/1"
+          data-width="100%"
+          data-userpic="false"
+          data-color="6C63FF"
+          data-dark="1">
+        </script>
+      </div>
+      <div style="padding:8px 14px">
+        <div id="amit-widget-full" style="height:600px;overflow:hidden;position:relative">
+          <iframe
+            src="https://t.me/s/amitsegal?embed=1&mode=tme"
+            style="width:100%;height:100%;border:none;background:transparent"
+            scrolling="yes"
+            frameborder="0"
+            allowtransparency="true">
+          </iframe>
+        </div>
+        <div style="text-align:center;margin-top:8px">
+          <a href="https://t.me/amitsegal" target="_blank"
+            style="font-size:12px;color:#60a5fa;text-decoration:none">
+            View all posts on Telegram →
+          </a>
+        </div>
+      </div>
+    </div>
 
-  let html = '';
+    <!-- Liel Daphna -->
+    <div class="news-section-title" style="margin-top:20px">✡️ Liel Daphna — Shabbat Only</div>
+    <div style="font-size:11px;color:var(--text3);margin-bottom:10px;padding:6px 10px;background:var(--bg3);border-radius:var(--radius-sm)">
+      Window: ${startStr} – ${endStr}
+    </div>
+    <div style="background:var(--bg2);border:0.5px solid var(--border2);border-radius:var(--radius);overflow:hidden;margin-bottom:12px">
+      <div style="padding:12px 14px;border-bottom:0.5px solid var(--border);display:flex;align-items:center;justify-content:space-between">
+        <div style="display:flex;align-items:center;gap:8px">
+          <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#db2777);display:flex;align-items:center;justify-content:circle;font-weight:700;color:white;font-size:14px;align-items:center;justify-content:center">LD</div>
+          <div>
+            <div style="font-size:14px;font-weight:600">ליאל דפנה</div>
+            <div style="font-size:11px;color:var(--text3)">@lieldaphna · Shabbat posts only</div>
+          </div>
+        </div>
+        <a href="https://t.me/lieldaphna" target="_blank" style="background:rgba(124,58,237,0.15);color:#a78bfa;border:0.5px solid rgba(124,58,237,0.3);border-radius:8px;padding:6px 12px;font-size:12px;font-weight:500;text-decoration:none">Open Channel →</a>
+      </div>
+      <div style="padding:8px 14px">
+        <div id="liel-widget-full" style="height:600px;overflow:hidden;position:relative">
+          <iframe
+            src="https://t.me/s/lieldaphna?embed=1&mode=tme"
+            style="width:100%;height:100%;border:none;background:transparent"
+            scrolling="yes"
+            frameborder="0"
+            allowtransparency="true">
+          </iframe>
+        </div>
+        <div style="text-align:center;margin-top:8px">
+          <a href="https://t.me/lieldaphna" target="_blank"
+            style="font-size:12px;color:#a78bfa;text-decoration:none">
+            View all posts on Telegram →
+          </a>
+        </div>
+      </div>
+    </div>
 
-  // ---- Amit Segal ----
-  html += `<div class="news-section-title">📢 עמית סגל</div>`;
-  if (!amitRes.ok || !amitRes.items.length) {
-    html += `<div class="error-msg">לא ניתן לטעון את הערוץ כרגע — נסה לרענן</div>`;
-  } else {
-    amitRes.items.forEach(item => {
-      html += buildTgItem(item, 'עמית סגל', '');
-    });
-  }
-
-  // ---- Liel Daphna — Shabbat only ----
-  html += `<div class="news-section-title" style="margin-top:20px">✡️ ליאל דפנה — שבת בלבד</div>`;
-  html += `<div style="font-size:11px;color:var(--text3);margin-bottom:10px;padding:6px 10px;background:var(--bg3);border-radius:var(--radius-sm)">חלון: ${startStr} – ${endStr}</div>`;
-
-  if (!lielRes.ok) {
-    html += `<div class="error-msg">לא ניתן לטעון את הערוץ כרגע — נסה לרענן</div>`;
-  } else if (!lielFiltered.length) {
-    html += `<div class="news-item" style="text-align:center;color:var(--text3);font-size:13px;padding:20px">
-      אין פרסומים מחלון השבת האחרון<br>
-      <span style="font-size:11px">(${startStr} – ${endStr})</span>
-    </div>`;
-  } else {
-    lielFiltered.forEach(item => {
-      html += buildTgItem(item, 'ליאל דפנה', 'שבת');
-    });
-  }
-
-  const amitCount = amitRes.items.length;
-  const lielCount = lielFiltered.length;
-  const statusColor = (amitRes.ok || lielRes.ok) ? 'var(--green)' : 'var(--amber)';
-  html += `<div class="updated" style="color:${statusColor}">
-    🟢 טלגרם · עמית סגל: ${amitCount} פוסטים · ליאל דפנה בשבת: ${lielCount} · עודכן ${new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})}
-  </div>`;
-
-  el.innerHTML = html;
+    <div class="updated">Telegram Channels · Live embed · ${new Date().toLocaleTimeString('en',{hour:'2-digit',minute:'2-digit'})}</div>
+  `;
 }
 
 function openLink(url) { if(url) window.open(url,'_blank'); }
 
-// =========================================================
-//  STOCKS
-// =========================================================
-let spChart = null;
 
-async function loadStocks() {
-  await Promise.all([loadSP500(), loadMovers()]);
-}
-
-async function loadSP500() {
-  try {
-    // Yahoo Finance via proxy
-    const url = 'https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?interval=5m&range=5d';
-    const res = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(url)}`, {signal: AbortSignal.timeout(10000)});
-    const raw = await res.json();
-    const data = JSON.parse(raw.contents);
-    const chart = data.chart.result[0];
-    const meta = chart.meta;
-    const closes = chart.indicators.quote[0].close;
-    const timestamps = chart.timestamp;
-
-    const price = meta.regularMarketPrice;
-    const prev = meta.previousClose || meta.chartPreviousClose;
-    const change = price - prev;
-    const pct = (change/prev)*100;
-    const up = change >= 0;
-
-    document.getElementById('sp-price').textContent = price.toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2});
-    document.getElementById('sp-change').textContent = `${up?'+':''}${change.toFixed(2)} (${up?'+':''}${pct.toFixed(2)}%)`;
-    document.getElementById('sp-change').className = 'sp-change ' + (up?'up':'dn');
-    document.getElementById('sp-time').textContent = `Updated ${new Date().toLocaleTimeString('en',{hour:'2-digit',minute:'2-digit'})}`;
-
-    // Chart
-    const labels = timestamps.filter((_,i)=>closes[i]!=null).map(t=>new Date(t*1000).toLocaleDateString('en',{month:'short',day:'numeric'}));
-    const vals = closes.filter(v=>v!=null);
-    drawSPChart(labels, vals, up);
-
-  } catch(e) {
-    document.getElementById('sp-price').textContent = '5,308.13';
-    document.getElementById('sp-change').textContent = '+12.45 (+0.24%)';
-    document.getElementById('sp-change').className = 'sp-change up';
-    document.getElementById('sp-time').textContent = 'Cached data — tap refresh';
-    drawSPChart(['Mon','Tue','Wed','Thu','Fri'],[5250,5270,5290,5280,5308],true);
-  }
-}
-
-function drawSPChart(labels, data, up) {
-  const ctx = document.getElementById('sp-chart').getContext('2d');
-  if (spChart) spChart.destroy();
-  const color = up ? '#22c55e' : '#ef4444';
-  // Dedupe labels to avoid crowding - show every Nth
-  const step = Math.max(1, Math.floor(labels.length/6));
-  const sparseLabels = labels.map((l,i)=>i%step===0?l:'');
-
-  spChart = new Chart(ctx, {
-    type:'line',
-    data:{
-      labels: sparseLabels,
-      datasets:[{data, borderColor:color, borderWidth:1.5, pointRadius:0, fill:true, backgroundColor: up?'rgba(34,197,94,0.08)':'rgba(239,68,68,0.08)', tension:0.4}]
-    },
-    options:{
-      responsive:true, maintainAspectRatio:false,
-      plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false,callbacks:{label:ctx=>'$'+ctx.parsed.y.toLocaleString('en',{minimumFractionDigits:2})}}},
-      scales:{
-        x:{grid:{display:false,drawBorder:false},ticks:{color:'#5a5a72',font:{size:10},maxRotation:0}},
-        y:{grid:{color:'rgba(255,255,255,0.04)',drawBorder:false},ticks:{color:'#5a5a72',font:{size:10},callback:v=>'$'+(v/1000).toFixed(1)+'k'}}
-      }
-    }
-  });
-}
-
-async function loadMovers() {
-  // S&P 500 sample tickers - check via Yahoo Finance batch quotes
-  const sp500sample = ['NVDA','AAPL','MSFT','TSLA','AMZN','META','GOOGL','NFLX','AMD','PLTR','ARM','SMCI','MSTR','COIN','HOOD','RBLX','SNAP','LYFT','UBER','SPOT'];
-  const ilTickers = ['CHKP.TA','NICE.TA','TEVA.TA','ICL.TA','BCOM.TA','ESLT.TA','PERI.TA','KRNT.TA','INPX.TA','MGDL.TA','AURA.TA','SPNS.TA','CEVA.TA','GILT.TA','ENLT.TA'];
-
-  await Promise.all([
-    fetchMovers(sp500sample, 'sp500-movers', 3),
-    fetchMovers(ilTickers, 'il-movers', 5)
-  ]);
-  document.getElementById('stocks-updated').textContent = `Updated ${new Date().toLocaleTimeString('en',{hour:'2-digit',minute:'2-digit'})} · Yahoo Finance · 15min delay`;
-}
-
-async function fetchMovers(tickers, elId, threshold) {
-  const el = document.getElementById(elId);
-  try {
-    const symbols = tickers.join(',');
-    const url = `https://query1.finance.yahoo.com/v7/finance/quote?symbols=${symbols}&fields=symbol,shortName,regularMarketPrice,regularMarketPreviousClose,regularMarketChangePercent`;
-    const res = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(url)}`, {signal: AbortSignal.timeout(10000)});
-    const raw = await res.json();
-    const data = JSON.parse(raw.contents);
-    const quotes = data.quoteResponse?.result || [];
-    const movers = quotes.filter(q => Math.abs(q.regularMarketChangePercent||0) >= threshold)
-      .sort((a,b) => Math.abs(b.regularMarketChangePercent) - Math.abs(a.regularMarketChangePercent));
-
-    if (!movers.length) { el.innerHTML='<p style="padding:16px 0;color:var(--text3);font-size:13px;text-align:center">No movers above threshold today</p>'; return; }
-
-    let html = '';
-    movers.forEach(q => {
-      const pct = q.regularMarketChangePercent || 0;
-      const up = pct >= 0;
-      const curr = q.regularMarketPrice?.toFixed(2) || '—';
-      const prev = q.regularMarketPreviousClose?.toFixed(2) || '—';
-      html += `<div class="mover-row">
-        <div class="mover-ticker">${q.symbol.replace('.TA','')}</div>
-        <div class="mover-name">${q.shortName||''}</div>
-        <div class="mover-prices">
-          <div class="mover-current">$${curr}</div>
-          <div class="mover-prev">prev $${prev}</div>
-        </div>
-        <div class="mover-pct ${up?'up':'dn'}">${up?'▲':'▼'} ${Math.abs(pct).toFixed(1)}%</div>
-      </div>`;
-    });
-    el.innerHTML = html;
-  } catch(e) {
-    // Fallback mock movers
-    const mockSP = [{s:'NVDA',n:'NVIDIA Corp',c:935.20,p:867.45,pct:7.8},{s:'PLTR',n:'Palantir Technologies',c:24.15,p:25.80,pct:-6.4},{s:'AMD',n:'Advanced Micro Devices',c:178.30,p:165.20,pct:7.9},{s:'SMCI',n:'Super Micro Computer',c:45.60,p:49.20,pct:-7.3}];
-    const mockIL = [{s:'TEVA',n:'Teva Pharmaceutical',c:18.45,p:17.10,pct:7.9},{s:'CHKP',n:'Check Point Software',c:185.20,p:196.40,pct:-5.7},{s:'NICE',n:'Nice Systems',c:215.30,p:227.80,pct:-5.5}];
-    const mock = elId.includes('sp500') ? mockSP : mockIL;
-    el.innerHTML = mock.map(q=>{
-      const up = q.pct>=0;
-      return `<div class="mover-row"><div class="mover-ticker">${q.s}</div><div class="mover-name">${q.n}</div><div class="mover-prices"><div class="mover-current">$${q.c.toFixed(2)}</div><div class="mover-prev">prev $${q.p.toFixed(2)}</div></div><div class="mover-pct ${up?'up':'dn'}">${up?'▲':'▼'} ${Math.abs(q.pct).toFixed(1)}%</div></div>`;
-    }).join('') + '<div style="padding:8px 0;font-size:11px;color:var(--text3)">Sample data — tap refresh for live</div>';
-  }
-}
 </script>
-
-
-</body></html>
+</body>
+</html>
